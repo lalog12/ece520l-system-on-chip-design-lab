@@ -1,0 +1,32 @@
+name: FIR verification
+on:
+  push:
+    paths: ['final_project_fir/**', '.github/workflows/fir-verify.yml']
+  pull_request:
+    paths: ['final_project_fir/**', '.github/workflows/fir-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation-and-c:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: final_project_fir
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install simulator and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog gcc
+          python -m pip install -r requirements.txt
+      - name: Verify RTL, C, capture validation and plots
+        run: python python/verify.py --sanitizers
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: verification-results
+          path: final_project_fir/results/

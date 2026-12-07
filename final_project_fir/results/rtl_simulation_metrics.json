@@ -1,0 +1,17 @@
+{
+  "source": "rtl_simulation",
+  "samples": 1536,
+  "sample_rate_hz": 48000.0,
+  "output_mismatches": 0,
+  "captured_reference_mismatches": 0,
+  "max_absolute_error_lsb": 0,
+  "rms_error_lsb": 0.0,
+  "filter_group_delay_samples": 7.5,
+  "filter_group_delay_us": 156.25,
+  "sample_alignment": "causal, no delay compensation",
+  "timing_axis": "nominal signal time; not measured board throughput",
+  "tone_gain_db": {
+    "1000": -0.06195320276588637,
+    "12000": -51.192668449961054
+  }
+}

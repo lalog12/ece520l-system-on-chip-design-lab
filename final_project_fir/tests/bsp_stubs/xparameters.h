@@ -1,0 +1,4 @@
+#ifndef TEST_XPARAMETERS_H
+#define TEST_XPARAMETERS_H
+#define XPAR_XUARTPS_0_DEVICE_ID 0U
+#endif
