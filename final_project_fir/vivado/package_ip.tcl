@@ -15,9 +15,14 @@ set_property version 1.0 $core
 set_property display_name {16-tap Q1.15 FIR AXI4-Lite} $core
 set_property description {Sequential signed FIR, round-to-nearest ties away, saturation} $core
 
-# Rebuild inferred interfaces explicitly so the register aperture is unambiguous.
+# Rebuild inferred interfaces and their separate memory maps explicitly.
+# package_project infers a map from the s_axi_* ports. Removing its bus
+# interface does not remove that map; Vivado treats map names case-insensitively.
 foreach interface [ipx::get_bus_interfaces -of_objects $core] {
     ipx::remove_bus_interface [get_property NAME $interface] $core
+}
+foreach memory_map [ipx::get_memory_maps * -of_objects $core] {
+    ipx::remove_memory_map [get_property NAME $memory_map] $core
 }
 set bus [ipx::add_bus_interface S_AXI $core]
 set_property bus_type_vlnv xilinx.com:interface:aximm:1.0 $bus
@@ -50,7 +55,11 @@ set_property abstraction_type_vlnv xilinx.com:signal:clock_rtl:1.0 $clkbus
 set_property interface_mode slave $clkbus
 set mapping [ipx::add_port_map CLK $clkbus]
 set_property physical_name s_axi_aclk $mapping
-foreach {key value} {ASSOCIATED_BUSIF S_AXI ASSOCIATED_RESET s_axi_aresetn} {
+foreach {key value} {
+    ASSOCIATED_BUSIF S_AXI
+    ASSOCIATED_RESET s_axi_aresetn
+    FREQ_HZ 100000000
+} {
     set parameter [ipx::add_bus_parameter $key $clkbus]
     set_property value $value $parameter
 }

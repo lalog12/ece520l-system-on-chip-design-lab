@@ -54,6 +54,14 @@ Expected successful outputs:
 
 Check the Vivado log for errors and critical warnings. Review unconstrained paths in addition to setup/hold slack; the script's automatic checks do not replace timing-constraint review. Do not downgrade DRC errors to force bitstream generation. Preserve the entire generated project, packaged IP, XSA, bitstream, and logs for submission.
 
+### Restart after the IP packaging memory-map error
+
+An earlier packaging script removed inferred AXI interfaces but left their inferred memory maps. In Vivado 2023.1 this produced `Found more than one memory_map with the same name: S_AXI`. The corrected `vivado/package_ip.tcl` removes all inferred memory maps before creating the single explicit S_AXI map, and supplies the 100 MHz clock interface parameter.
+
+Replace that script with the corrected copy. Close the open Vivado project, rename the generated `build/vivado` directory to a unique backup such as `build/vivado_failed_1`, then run `vivado/build.tcl` again. Retain the `rtl`, `software`, `data`, and `vivado` source directories. The build script intentionally refuses to reuse an existing `build/vivado` directory, so updating the packaging script alone is insufficient for a fresh run.
+
+The Tcl metadata regression in `tests/test_packaging.tcl` checks inferred-map cleanup and required metadata with a mock IPX object model. It is not a Vivado implementation run. The actual Vivado integrity check and board build must still pass on the installed vendor tools.
+
 ## 4. Create the processor application
 
 For Vitis Unified IDE, use the flow below. For Classic Vitis, the corresponding objects are a hardware platform, a standalone domain, and an Empty Application.

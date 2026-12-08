@@ -85,6 +85,8 @@ The delivered run used address and undefined-behavior sanitizers; leak checking 
 
 `python/verify.py` regenerates deterministic coefficients and vectors, runs both RTL testbenches, compiles/runs the C reference, checks board C syntax against declared legacy/SDT BSP APIs, runs the Python tests, and produces the simulation plots. The host BSP declarations are **compile-only checks**, not an ARM link or hardware emulator. Logs and version information are in `results/verification.txt` and `results/verification.json`.
 
+For a packaging metadata regression without Vivado, run `tclsh tests/test_packaging.tcl` (requires Tcl 8.6). It exercises inferred-memory-map cleanup, the register aperture, AXI port mappings, and the clock/reset associations using a mock IPX object model. It does not verify the actual vendor API or replace `ipx::check_integrity` in Vivado. If an older download fails with duplicate `S_AXI` memory maps, follow the restart instructions in the board guide after replacing the packaging script.
+
 Vivado's simulator is an alternative:
 
 ```bash
