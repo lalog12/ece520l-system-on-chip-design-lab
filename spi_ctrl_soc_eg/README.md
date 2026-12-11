@@ -14,7 +14,7 @@ The C application uses polling with a timeout and preserves SPI enable when star
 
 ## Verification and Results
 
-![console](/images/verification.png)
+![console](images/verification.png)
 
 | Resource | Used | Available | Utilization |
 | --- | ---: | ---: | ---: |
