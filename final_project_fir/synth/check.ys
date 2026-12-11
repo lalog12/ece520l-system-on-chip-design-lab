@@ -1,0 +1,8 @@
+read_verilog -I rtl rtl/fir_core.v rtl/fir_axi.v
+hierarchy -check -top fir_axi
+proc
+opt
+check -assert
+synth_xilinx -family xc7 -top fir_axi -noiopad -noclkbuf
+check -assert
+stat

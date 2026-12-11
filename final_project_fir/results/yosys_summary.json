@@ -1,0 +1,18 @@
+{
+  "source": "Yosys 7-series technology mapping, not Vivado implementation",
+  "top": "fir_axi",
+  "counts": {
+    "CARRY4": 46,
+    "DSP48E1": 1,
+    "FDRE": 464,
+    "INV": 69,
+    "LUT2": 42,
+    "LUT3": 113,
+    "LUT4": 31,
+    "LUT5": 54,
+    "LUT6": 133
+  },
+  "lut_total": 373,
+  "includes": "custom AXI peripheral and FIR core only",
+  "excludes": "PS, AXI interconnect, reset IP, place and route"
+}

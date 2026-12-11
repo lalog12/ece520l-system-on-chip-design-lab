@@ -1,0 +1,11 @@
+[
+  "zeros",
+  "impulse",
+  "step",
+  "negative_step",
+  "alternating_extremes",
+  "ramp",
+  "saturation",
+  "random",
+  "two_tone"
+]

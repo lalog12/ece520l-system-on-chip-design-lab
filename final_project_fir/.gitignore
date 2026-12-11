@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.jou
+*.log
+*.vvp
+*.exe
+results/test_reference
+.Xil/
+xsim.dir/
+*.wdb
+*.pb
+# Keep the full generated vendor projects locally for the submission archive.
+# They are reproducible and large; track selected sources in Git instead.
+build/
+vitis_workspace/
