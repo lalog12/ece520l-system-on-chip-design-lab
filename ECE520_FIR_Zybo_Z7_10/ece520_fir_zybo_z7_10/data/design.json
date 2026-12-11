@@ -1,0 +1,28 @@
+{
+  "sample_rate_hz": 48000,
+  "nominal_cutoff_hz": 6000,
+  "taps": 16,
+  "fractional_bits": 15,
+  "rounding": "nearest, ties away from zero",
+  "saturation": "signed 16-bit",
+  "coefficients_q15": [
+    -42,
+    -177,
+    -406,
+    -352,
+    669,
+    2961,
+    5846,
+    7885,
+    7885,
+    5846,
+    2961,
+    669,
+    -352,
+    -406,
+    -177,
+    -42
+  ],
+  "group_delay_samples": 7.5,
+  "pl_clock_hz": 100000000
+}

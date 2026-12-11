@@ -1,0 +1,2957 @@
+
+-- Executing script file `synth/check.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/fir_core.v
+Parsing Verilog input from `rtl/fir_core.v' to AST representation.
+Generating RTLIL representation for module `\fir_core'.
+Warning: Replacing memory \history with list of registers. See rtl/fir_core.v:52
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fir_axi.v
+Parsing Verilog input from `rtl/fir_axi.v' to AST representation.
+Generating RTLIL representation for module `\fir_axi'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+
+3.2. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $rtl/fir_axi.v:54$proc$79 in module fir_axi.
+Removed 1 dead cases from process $rtl/fir_core.v:29$proc$60 in module fir_core.
+Marked 1 switch rules as full_case in process $rtl/fir_core.v:29$proc$60 in module fir_core.
+Marked 1 switch rules as full_case in process $rtl/fir_core.v:29$proc$55 in module fir_core.
+Marked 7 switch rules as full_case in process $rtl/fir_core.v:50$proc$12 in module fir_core.
+Removed a total of 1 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 10 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~24 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+     1/16: $0\result_ready[0:0]
+     2/16: $0\sample_valid[0:0]
+     3/16: $0\soft_reset[0:0]
+     4/16: $0\mac_cycles[31:0]
+     5/16: $0\sample_count[31:0]
+     6/16: $0\sample_data[15:0]
+     7/16: $0\wstrb[3:0]
+     8/16: $0\wdata[31:0]
+     9/16: $0\awaddr[31:0]
+    10/16: $0\w_pending[0:0]
+    11/16: $0\aw_pending[0:0]
+    12/16: $0\s_axi_rvalid[0:0]
+    13/16: $0\s_axi_rresp[1:0]
+    14/16: $0\s_axi_rdata[31:0]
+    15/16: $0\s_axi_bvalid[0:0]
+    16/16: $0\s_axi_bresp[1:0]
+Creating decoders for process `\fir_core.$rtl/fir_core.v:29$proc$60'.
+     1/1: $1$mem2reg_rd$\history$rtl/fir_core.v:29$6_DATA[15:0]$62
+Creating decoders for process `\fir_core.$rtl/fir_core.v:29$proc$55'.
+     1/1: $1\coefficient$func$rtl/fir_core.v:29$5.$result[15:0]$59
+Creating decoders for process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+     1/46: $6\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$53
+     2/46: $5\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$51
+     3/46: $5\quantize$func$rtl/fir_core.v:69$4.rounded[40:0]$48
+     4/46: $4\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$37
+     5/46: $4\quantize$func$rtl/fir_core.v:69$4.rounded[40:0]$41
+     6/46: $4\quantize$func$rtl/fir_core.v:69$4.magnitude[40:0]$40
+     7/46: $4\quantize$func$rtl/fir_core.v:69$4.extended_value[40:0]$39
+     8/46: $4\quantize$func$rtl/fir_core.v:69$4.value[39:0]$38
+     9/46: $3\quantize$func$rtl/fir_core.v:69$4.rounded[40:0]$35
+    10/46: $3\quantize$func$rtl/fir_core.v:69$4.magnitude[40:0]$34
+    11/46: $3\quantize$func$rtl/fir_core.v:69$4.extended_value[40:0]$33
+    12/46: $3\quantize$func$rtl/fir_core.v:69$4.value[39:0]$32
+    13/46: $3\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$31
+    14/46: $2\i[31:0]
+    15/46: $2\quantize$func$rtl/fir_core.v:69$4.rounded[40:0]$30
+    16/46: $2\quantize$func$rtl/fir_core.v:69$4.magnitude[40:0]$29
+    17/46: $2\quantize$func$rtl/fir_core.v:69$4.extended_value[40:0]$28
+    18/46: $2\quantize$func$rtl/fir_core.v:69$4.value[39:0]$27
+    19/46: $2\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$26
+    20/46: $1\i[31:0]
+    21/46: $1\quantize$func$rtl/fir_core.v:69$4.rounded[40:0]$23
+    22/46: $1\quantize$func$rtl/fir_core.v:69$4.magnitude[40:0]$22
+    23/46: $1\quantize$func$rtl/fir_core.v:69$4.extended_value[40:0]$21
+    24/46: $1\quantize$func$rtl/fir_core.v:69$4.value[39:0]$20
+    25/46: $1\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$19
+    26/46: $0\history[15][15:0]
+    27/46: $0\history[14][15:0]
+    28/46: $0\history[13][15:0]
+    29/46: $0\history[12][15:0]
+    30/46: $0\history[11][15:0]
+    31/46: $0\history[10][15:0]
+    32/46: $0\history[9][15:0]
+    33/46: $0\history[8][15:0]
+    34/46: $0\history[7][15:0]
+    35/46: $0\history[6][15:0]
+    36/46: $0\history[5][15:0]
+    37/46: $0\history[4][15:0]
+    38/46: $0\history[3][15:0]
+    39/46: $0\history[2][15:0]
+    40/46: $0\history[1][15:0]
+    41/46: $0\history[0][15:0]
+    42/46: $0\accumulator[39:0]
+    43/46: $0\tap[4:0]
+    44/46: $0\busy[0:0]
+    45/46: $0\out_data[15:0]
+    46/46: $0\out_valid[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fir_core.$mem2reg_rd$\history$rtl/fir_core.v:29$6_DATA' from process `\fir_core.$rtl/fir_core.v:29$proc$60'.
+No latch inferred for signal `\fir_core.\coefficient$func$rtl/fir_core.v:29$3.$result' from process `\fir_core.$rtl/fir_core.v:29$proc$55'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fir_axi.\s_axi_bresp' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$680' with positive edge clock.
+Creating register for signal `\fir_axi.\s_axi_bvalid' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$681' with positive edge clock.
+Creating register for signal `\fir_axi.\s_axi_rdata' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$682' with positive edge clock.
+Creating register for signal `\fir_axi.\s_axi_rresp' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$683' with positive edge clock.
+Creating register for signal `\fir_axi.\s_axi_rvalid' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$684' with positive edge clock.
+Creating register for signal `\fir_axi.\aw_pending' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$685' with positive edge clock.
+Creating register for signal `\fir_axi.\w_pending' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$686' with positive edge clock.
+Creating register for signal `\fir_axi.\awaddr' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$687' with positive edge clock.
+Creating register for signal `\fir_axi.\wdata' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$688' with positive edge clock.
+Creating register for signal `\fir_axi.\wstrb' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$689' with positive edge clock.
+Creating register for signal `\fir_axi.\soft_reset' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$690' with positive edge clock.
+Creating register for signal `\fir_axi.\sample_valid' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$691' with positive edge clock.
+Creating register for signal `\fir_axi.\result_ready' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$692' with positive edge clock.
+Creating register for signal `\fir_axi.\sample_data' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$693' with positive edge clock.
+Creating register for signal `\fir_axi.\sample_count' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$694' with positive edge clock.
+Creating register for signal `\fir_axi.\mac_cycles' using process `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+  created $dff cell `$procdff$695' with positive edge clock.
+Creating register for signal `\fir_core.\i' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$696' with positive edge clock.
+Creating register for signal `\fir_core.\out_valid' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$697' with positive edge clock.
+Creating register for signal `\fir_core.\out_data' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$698' with positive edge clock.
+Creating register for signal `\fir_core.\busy' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$699' with positive edge clock.
+Creating register for signal `\fir_core.\tap' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$700' with positive edge clock.
+Creating register for signal `\fir_core.\accumulator' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$701' with positive edge clock.
+Creating register for signal `\fir_core.\quantize$func$rtl/fir_core.v:69$4.$result' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$702' with positive edge clock.
+Creating register for signal `\fir_core.\quantize$func$rtl/fir_core.v:69$4.value' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$703' with positive edge clock.
+Creating register for signal `\fir_core.\quantize$func$rtl/fir_core.v:69$4.extended_value' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$704' with positive edge clock.
+Creating register for signal `\fir_core.\quantize$func$rtl/fir_core.v:69$4.magnitude' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$705' with positive edge clock.
+Creating register for signal `\fir_core.\quantize$func$rtl/fir_core.v:69$4.rounded' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$706' with positive edge clock.
+Creating register for signal `\fir_core.\history[0]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$707' with positive edge clock.
+Creating register for signal `\fir_core.\history[1]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$708' with positive edge clock.
+Creating register for signal `\fir_core.\history[2]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$709' with positive edge clock.
+Creating register for signal `\fir_core.\history[3]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$710' with positive edge clock.
+Creating register for signal `\fir_core.\history[4]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$711' with positive edge clock.
+Creating register for signal `\fir_core.\history[5]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$712' with positive edge clock.
+Creating register for signal `\fir_core.\history[6]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$713' with positive edge clock.
+Creating register for signal `\fir_core.\history[7]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$714' with positive edge clock.
+Creating register for signal `\fir_core.\history[8]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$715' with positive edge clock.
+Creating register for signal `\fir_core.\history[9]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$716' with positive edge clock.
+Creating register for signal `\fir_core.\history[10]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$717' with positive edge clock.
+Creating register for signal `\fir_core.\history[11]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$718' with positive edge clock.
+Creating register for signal `\fir_core.\history[12]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$719' with positive edge clock.
+Creating register for signal `\fir_core.\history[13]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$720' with positive edge clock.
+Creating register for signal `\fir_core.\history[14]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$721' with positive edge clock.
+Creating register for signal `\fir_core.\history[15]' using process `\fir_core.$rtl/fir_core.v:50$proc$12'.
+  created $dff cell `$procdff$722' with positive edge clock.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\fir_axi.$rtl/fir_axi.v:54$proc$79'.
+Removing empty process `fir_axi.$rtl/fir_axi.v:54$proc$79'.
+Found and cleaned up 1 empty switch in `\fir_core.$rtl/fir_core.v:29$proc$60'.
+Removing empty process `fir_core.$rtl/fir_core.v:29$proc$60'.
+Found and cleaned up 1 empty switch in `\fir_core.$rtl/fir_core.v:29$proc$55'.
+Removing empty process `fir_core.$rtl/fir_core.v:29$proc$55'.
+Found and cleaned up 8 empty switches in `\fir_core.$rtl/fir_core.v:50$proc$12'.
+Removing empty process `fir_core.$rtl/fir_core.v:50$proc$12'.
+Cleaned up 25 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+<suppressed ~18 debug messages>
+Optimizing module fir_core.
+<suppressed ~50 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 147 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 128 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 127 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 126 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+<suppressed ~63 debug messages>
+Finding identical cells in module `\fir_core'.
+Computing hashes of 187 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 184 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~9 debug messages>
+Removed a total of 24 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$646: \busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$644: \busy -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$523.
+    dead port 2/2 on $mux $procmux$523.
+    dead port 1/2 on $mux $procmux$520.
+    dead port 2/2 on $mux $procmux$520.
+    dead port 1/2 on $mux $procmux$517.
+    dead port 2/2 on $mux $procmux$517.
+    dead port 1/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$514.
+    dead port 1/2 on $mux $procmux$511.
+    dead port 2/2 on $mux $procmux$511.
+    dead port 1/2 on $mux $procmux$505.
+    dead port 2/2 on $mux $procmux$505.
+    dead port 1/2 on $mux $procmux$502.
+    dead port 2/2 on $mux $procmux$502.
+    dead port 1/2 on $mux $procmux$499.
+    dead port 2/2 on $mux $procmux$499.
+    dead port 1/2 on $mux $procmux$496.
+    dead port 2/2 on $mux $procmux$496.
+    dead port 1/2 on $mux $procmux$493.
+    dead port 2/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$490.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$484.
+    dead port 2/2 on $mux $procmux$484.
+    dead port 1/2 on $mux $procmux$481.
+    dead port 2/2 on $mux $procmux$481.
+    dead port 1/2 on $mux $procmux$478.
+    dead port 2/2 on $mux $procmux$478.
+    dead port 2/2 on $mux $procmux$475.
+    dead port 1/2 on $mux $procmux$469.
+    dead port 2/2 on $mux $procmux$469.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 2/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$463.
+    dead port 2/2 on $mux $procmux$463.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$460.
+    dead port 1/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$457.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 2/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$451.
+    dead port 1/2 on $mux $procmux$448.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$445.
+    dead port 2/2 on $mux $procmux$445.
+    dead port 1/2 on $mux $procmux$442.
+    dead port 2/2 on $mux $procmux$442.
+    dead port 1/2 on $mux $procmux$439.
+    dead port 2/2 on $mux $procmux$439.
+    dead port 1/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 1/2 on $mux $procmux$433.
+    dead port 2/2 on $mux $procmux$433.
+    dead port 1/2 on $mux $procmux$430.
+    dead port 2/2 on $mux $procmux$430.
+    dead port 1/2 on $mux $procmux$427.
+    dead port 2/2 on $mux $procmux$427.
+    dead port 1/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 1/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$421.
+    dead port 1/2 on $mux $procmux$418.
+    dead port 2/2 on $mux $procmux$418.
+    dead port 1/2 on $mux $procmux$416.
+    dead port 2/2 on $mux $procmux$416.
+    dead port 1/2 on $mux $procmux$412.
+    dead port 2/2 on $mux $procmux$412.
+    dead port 1/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$409.
+    dead port 1/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 1/2 on $mux $procmux$404.
+    dead port 2/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$400.
+    dead port 2/2 on $mux $procmux$400.
+    dead port 1/2 on $mux $procmux$397.
+    dead port 2/2 on $mux $procmux$397.
+    dead port 1/2 on $mux $procmux$394.
+    dead port 2/2 on $mux $procmux$394.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$392.
+    dead port 1/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 1/2 on $mux $procmux$385.
+    dead port 2/2 on $mux $procmux$385.
+    dead port 1/2 on $mux $procmux$382.
+    dead port 2/2 on $mux $procmux$382.
+    dead port 1/2 on $mux $procmux$380.
+    dead port 2/2 on $mux $procmux$380.
+    dead port 1/2 on $mux $procmux$376.
+    dead port 2/2 on $mux $procmux$376.
+    dead port 1/2 on $mux $procmux$373.
+    dead port 2/2 on $mux $procmux$373.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 2/2 on $mux $procmux$370.
+    dead port 1/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$349.
+    dead port 1/2 on $mux $procmux$346.
+    dead port 2/2 on $mux $procmux$343.
+    dead port 2/2 on $mux $procmux$341.
+    dead port 2/2 on $mux $procmux$334.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$328.
+    dead port 2/2 on $mux $procmux$326.
+    dead port 1/2 on $mux $procmux$324.
+Removed 110 multiplexer ports.
+<suppressed ~201 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+    New ctrl vector for $pmux cell $procmux$243: { $auto$opt_reduce.cc:137:opt_pmux$724 $procmux$266_CMP }
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 1 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 127 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 124 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$680 ($dff) from module fir_axi (D = $procmux$293_Y, Q = \s_axi_bresp, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$725 ($sdff) from module fir_axi (D = $procmux$287_Y, Q = \s_axi_bresp).
+Adding SRST signal on $procdff$681 ($dff) from module fir_axi (D = $procmux$275_Y, Q = \s_axi_bvalid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$727 ($sdff) from module fir_axi (D = $procmux$275_Y, Q = \s_axi_bvalid).
+Adding SRST signal on $procdff$682 ($dff) from module fir_axi (D = $procmux$268_Y, Q = \s_axi_rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$731 ($sdff) from module fir_axi (D = $procmux$259_Y, Q = \s_axi_rdata).
+Adding SRST signal on $procdff$683 ($dff) from module fir_axi (D = $procmux$253_Y, Q = \s_axi_rresp, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$733 ($sdff) from module fir_axi (D = $procmux$243_Y, Q = \s_axi_rresp).
+Adding SRST signal on $procdff$684 ($dff) from module fir_axi (D = $procmux$237_Y, Q = \s_axi_rvalid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$735 ($sdff) from module fir_axi (D = $procmux$237_Y, Q = \s_axi_rvalid).
+Adding SRST signal on $procdff$685 ($dff) from module fir_axi (D = $procmux$228_Y, Q = \aw_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$739 ($sdff) from module fir_axi (D = 1'1, Q = \aw_pending).
+Adding SRST signal on $procdff$686 ($dff) from module fir_axi (D = $procmux$221_Y, Q = \w_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$745 ($sdff) from module fir_axi (D = 1'1, Q = \w_pending).
+Adding SRST signal on $procdff$687 ($dff) from module fir_axi (D = $procmux$216_Y, Q = \awaddr, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$751 ($sdff) from module fir_axi (D = \s_axi_awaddr, Q = \awaddr).
+Adding SRST signal on $procdff$688 ($dff) from module fir_axi (D = $procmux$211_Y, Q = \wdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$753 ($sdff) from module fir_axi (D = \s_axi_wdata, Q = \wdata).
+Adding SRST signal on $procdff$689 ($dff) from module fir_axi (D = $procmux$206_Y, Q = \wstrb, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$755 ($sdff) from module fir_axi (D = \s_axi_wstrb, Q = \wstrb).
+Adding SRST signal on $procdff$690 ($dff) from module fir_axi (D = $procmux$144_Y, Q = \soft_reset, rval = 1'0).
+Adding SRST signal on $procdff$691 ($dff) from module fir_axi (D = $procmux$130_Y, Q = \sample_valid, rval = 1'0).
+Adding SRST signal on $procdff$692 ($dff) from module fir_axi (D = $procmux$119_Y, Q = \result_ready, rval = 1'0).
+Adding SRST signal on $procdff$693 ($dff) from module fir_axi (D = $procmux$201_Y, Q = \sample_data, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$778 ($sdff) from module fir_axi (D = \wdata [15:0], Q = \sample_data).
+Adding SRST signal on $procdff$694 ($dff) from module fir_axi (D = $procmux$187_Y, Q = \sample_count, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$786 ($sdff) from module fir_axi (D = $procmux$179_Y, Q = \sample_count).
+Adding SRST signal on $procdff$695 ($dff) from module fir_axi (D = $procmux$167_Y, Q = \mac_cycles, rval = 0).
+Adding SRST signal on $procdff$719 ($dff) from module fir_core (D = $procmux$544_Y, Q = \history[12], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$801 ($sdff) from module fir_core (D = \history[11], Q = \history[12]).
+Adding SRST signal on $procdff$722 ($dff) from module fir_core (D = $procmux$526_Y, Q = \history[15], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$803 ($sdff) from module fir_core (D = \history[14], Q = \history[15]).
+Adding SRST signal on $procdff$696 ($dff) from module fir_core (D = $2\i[31:0], Q = \i, rval = 16).
+Adding SRST signal on $procdff$697 ($dff) from module fir_core (D = $procmux$675_Y, Q = \out_valid, rval = 1'0).
+Adding SRST signal on $procdff$698 ($dff) from module fir_core (D = $procmux$661_Y, Q = \out_data, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$807 ($sdff) from module fir_core (D = $5\quantize$func$rtl/fir_core.v:69$4.$result[15:0]$51, Q = \out_data).
+Adding SRST signal on $procdff$699 ($dff) from module fir_core (D = $procmux$649_Y, Q = \busy, rval = 1'0).
+Adding SRST signal on $procdff$700 ($dff) from module fir_core (D = $procmux$634_Y, Q = \tap, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$814 ($sdff) from module fir_core (D = $rtl/fir_core.v:72$add$54_Y, Q = \tap).
+Adding SRST signal on $procdff$701 ($dff) from module fir_core (D = $procmux$622_Y, Q = \accumulator, rval = 40'0000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$824 ($sdff) from module fir_core (D = $rtl/fir_core.v:30$add$8_Y, Q = \accumulator).
+Adding SRST signal on $procdff$720 ($dff) from module fir_core (D = $procmux$538_Y, Q = \history[13], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$830 ($sdff) from module fir_core (D = \history[12], Q = \history[13]).
+Adding SRST signal on $procdff$721 ($dff) from module fir_core (D = $procmux$532_Y, Q = \history[14], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$832 ($sdff) from module fir_core (D = \history[13], Q = \history[14]).
+Adding SRST signal on $procdff$707 ($dff) from module fir_core (D = $procmux$616_Y, Q = \history[0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$834 ($sdff) from module fir_core (D = \in_data, Q = \history[0]).
+Adding SRST signal on $procdff$708 ($dff) from module fir_core (D = $procmux$610_Y, Q = \history[1], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$836 ($sdff) from module fir_core (D = \history[0], Q = \history[1]).
+Adding SRST signal on $procdff$709 ($dff) from module fir_core (D = $procmux$604_Y, Q = \history[2], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$838 ($sdff) from module fir_core (D = \history[1], Q = \history[2]).
+Adding SRST signal on $procdff$710 ($dff) from module fir_core (D = $procmux$598_Y, Q = \history[3], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$840 ($sdff) from module fir_core (D = \history[2], Q = \history[3]).
+Adding SRST signal on $procdff$711 ($dff) from module fir_core (D = $procmux$592_Y, Q = \history[4], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$842 ($sdff) from module fir_core (D = \history[3], Q = \history[4]).
+Adding SRST signal on $procdff$712 ($dff) from module fir_core (D = $procmux$586_Y, Q = \history[5], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$844 ($sdff) from module fir_core (D = \history[4], Q = \history[5]).
+Adding SRST signal on $procdff$713 ($dff) from module fir_core (D = $procmux$580_Y, Q = \history[6], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$846 ($sdff) from module fir_core (D = \history[5], Q = \history[6]).
+Adding SRST signal on $procdff$714 ($dff) from module fir_core (D = $procmux$574_Y, Q = \history[7], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$848 ($sdff) from module fir_core (D = \history[6], Q = \history[7]).
+Adding SRST signal on $procdff$715 ($dff) from module fir_core (D = $procmux$568_Y, Q = \history[8], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$850 ($sdff) from module fir_core (D = \history[7], Q = \history[8]).
+Adding SRST signal on $procdff$716 ($dff) from module fir_core (D = $procmux$562_Y, Q = \history[9], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$852 ($sdff) from module fir_core (D = \history[8], Q = \history[9]).
+Adding SRST signal on $procdff$717 ($dff) from module fir_core (D = $procmux$556_Y, Q = \history[10], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$854 ($sdff) from module fir_core (D = \history[9], Q = \history[10]).
+Adding SRST signal on $procdff$718 ($dff) from module fir_core (D = $procmux$550_Y, Q = \history[11], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$856 ($sdff) from module fir_core (D = \history[10], Q = \history[11]).
+Setting constant 0-bit at position 0 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 1 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 2 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 3 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 4 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 5 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 6 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 7 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 8 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 9 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 10 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 11 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 12 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 13 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 14 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 15 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 16 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 17 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 18 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 19 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 20 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 21 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 22 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 23 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 24 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 25 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 26 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 27 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 28 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 29 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 30 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 31 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 32 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 33 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 34 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 35 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 36 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 37 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 38 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 39 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 40 on $procdff$706 ($dff) from module fir_core.
+Setting constant 0-bit at position 0 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 1 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 2 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 3 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 4 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 5 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 6 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 7 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 8 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 9 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 10 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 11 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 12 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 13 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 14 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 15 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 16 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 17 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 18 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 19 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 20 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 21 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 22 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 23 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 24 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 25 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 26 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 27 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 28 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 29 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 30 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 31 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 32 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 33 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 34 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 35 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 36 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 37 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 38 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 39 on $procdff$703 ($dff) from module fir_core.
+Setting constant 0-bit at position 0 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 1 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 2 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 3 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 4 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 5 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 6 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 7 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 8 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 9 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 10 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 11 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 12 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 13 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 14 on $procdff$702 ($dff) from module fir_core.
+Setting constant 0-bit at position 15 on $procdff$702 ($dff) from module fir_core.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 90 unused cells and 435 unused wires.
+<suppressed ~93 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+<suppressed ~3 debug messages>
+Optimizing module fir_core.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 111 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 107 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\fir_core'.
+Computing hashes of 79 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 78 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~6 debug messages>
+Removed a total of 7 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module fir_axi...
+Checking module fir_core...
+Found and reported 0 problems.
+
+7. Executing SYNTH_XILINX pass.
+
+7.1. Executing Verilog-2005 frontend: /share/xilinx/cells_sim.v
+Parsing Verilog input from `/share/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+7.2. Executing Verilog-2005 frontend: /share/xilinx/cells_xtra.v
+Parsing Verilog input from `/share/xilinx/cells_xtra.v' to AST representation.
+Generating RTLIL representation for module `\RAMB4_S1'.
+Generating RTLIL representation for module `\RAMB4_S2'.
+Generating RTLIL representation for module `\RAMB4_S4'.
+Generating RTLIL representation for module `\RAMB4_S8'.
+Generating RTLIL representation for module `\RAMB4_S16'.
+Generating RTLIL representation for module `\RAMB4_S1_S1'.
+Generating RTLIL representation for module `\RAMB4_S1_S2'.
+Generating RTLIL representation for module `\RAMB4_S1_S4'.
+Generating RTLIL representation for module `\RAMB4_S1_S8'.
+Generating RTLIL representation for module `\RAMB4_S1_S16'.
+Generating RTLIL representation for module `\RAMB4_S2_S2'.
+Generating RTLIL representation for module `\RAMB4_S2_S4'.
+Generating RTLIL representation for module `\RAMB4_S2_S8'.
+Generating RTLIL representation for module `\RAMB4_S2_S16'.
+Generating RTLIL representation for module `\RAMB4_S4_S4'.
+Generating RTLIL representation for module `\RAMB4_S4_S8'.
+Generating RTLIL representation for module `\RAMB4_S4_S16'.
+Generating RTLIL representation for module `\RAMB4_S8_S8'.
+Generating RTLIL representation for module `\RAMB4_S8_S16'.
+Generating RTLIL representation for module `\RAMB4_S16_S16'.
+Generating RTLIL representation for module `\RAMB16_S1'.
+Generating RTLIL representation for module `\RAMB16_S2'.
+Generating RTLIL representation for module `\RAMB16_S4'.
+Generating RTLIL representation for module `\RAMB16_S9'.
+Generating RTLIL representation for module `\RAMB16_S18'.
+Generating RTLIL representation for module `\RAMB16_S36'.
+Generating RTLIL representation for module `\RAMB16_S1_S1'.
+Generating RTLIL representation for module `\RAMB16_S1_S2'.
+Generating RTLIL representation for module `\RAMB16_S1_S4'.
+Generating RTLIL representation for module `\RAMB16_S1_S9'.
+Generating RTLIL representation for module `\RAMB16_S1_S18'.
+Generating RTLIL representation for module `\RAMB16_S1_S36'.
+Generating RTLIL representation for module `\RAMB16_S2_S2'.
+Generating RTLIL representation for module `\RAMB16_S2_S4'.
+Generating RTLIL representation for module `\RAMB16_S2_S9'.
+Generating RTLIL representation for module `\RAMB16_S2_S18'.
+Generating RTLIL representation for module `\RAMB16_S2_S36'.
+Generating RTLIL representation for module `\RAMB16_S4_S4'.
+Generating RTLIL representation for module `\RAMB16_S4_S9'.
+Generating RTLIL representation for module `\RAMB16_S4_S18'.
+Generating RTLIL representation for module `\RAMB16_S4_S36'.
+Generating RTLIL representation for module `\RAMB16_S9_S9'.
+Generating RTLIL representation for module `\RAMB16_S9_S18'.
+Generating RTLIL representation for module `\RAMB16_S9_S36'.
+Generating RTLIL representation for module `\RAMB16_S18_S18'.
+Generating RTLIL representation for module `\RAMB16_S18_S36'.
+Generating RTLIL representation for module `\RAMB16_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWER'.
+Generating RTLIL representation for module `\RAMB8BWER'.
+Generating RTLIL representation for module `\FIFO16'.
+Generating RTLIL representation for module `\RAMB16'.
+Generating RTLIL representation for module `\RAMB32_S64_ECC'.
+Generating RTLIL representation for module `\FIFO18'.
+Generating RTLIL representation for module `\FIFO18_36'.
+Generating RTLIL representation for module `\FIFO36'.
+Generating RTLIL representation for module `\FIFO36_72'.
+Generating RTLIL representation for module `\RAMB18'.
+Generating RTLIL representation for module `\RAMB36'.
+Generating RTLIL representation for module `\RAMB18SDP'.
+Generating RTLIL representation for module `\RAMB36SDP'.
+Generating RTLIL representation for module `\FIFO18E1'.
+Generating RTLIL representation for module `\FIFO36E1'.
+Generating RTLIL representation for module `\FIFO18E2'.
+Generating RTLIL representation for module `\FIFO36E2'.
+Generating RTLIL representation for module `\RAMB18E2'.
+Generating RTLIL representation for module `\RAMB36E2'.
+Generating RTLIL representation for module `\URAM288'.
+Generating RTLIL representation for module `\URAM288_BASE'.
+Generating RTLIL representation for module `\DSP48E'.
+Generating RTLIL representation for module `\DSP48E2'.
+Generating RTLIL representation for module `\FDDRCPE'.
+Generating RTLIL representation for module `\FDDRRSE'.
+Generating RTLIL representation for module `\IFDDRCPE'.
+Generating RTLIL representation for module `\IFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRCPE'.
+Generating RTLIL representation for module `\OFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRTCPE'.
+Generating RTLIL representation for module `\OFDDRTRSE'.
+Generating RTLIL representation for module `\IDDR2'.
+Generating RTLIL representation for module `\ODDR2'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDR_2CLK'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\IDELAYCTRL'.
+Generating RTLIL representation for module `\IDELAY'.
+Generating RTLIL representation for module `\ISERDES'.
+Generating RTLIL representation for module `\OSERDES'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\ISERDES_NODELAY'.
+Generating RTLIL representation for module `\IODELAYE1'.
+Generating RTLIL representation for module `\ISERDESE1'.
+Generating RTLIL representation for module `\OSERDESE1'.
+Generating RTLIL representation for module `\IDELAYE2'.
+Generating RTLIL representation for module `\ODELAYE2'.
+Generating RTLIL representation for module `\ISERDESE2'.
+Generating RTLIL representation for module `\OSERDESE2'.
+Generating RTLIL representation for module `\PHASER_IN'.
+Generating RTLIL representation for module `\PHASER_IN_PHY'.
+Generating RTLIL representation for module `\PHASER_OUT'.
+Generating RTLIL representation for module `\PHASER_OUT_PHY'.
+Generating RTLIL representation for module `\PHASER_REF'.
+Generating RTLIL representation for module `\PHY_CONTROL'.
+Generating RTLIL representation for module `\IDDRE1'.
+Generating RTLIL representation for module `\ODDRE1'.
+Generating RTLIL representation for module `\IDELAYE3'.
+Generating RTLIL representation for module `\ODELAYE3'.
+Generating RTLIL representation for module `\ISERDESE3'.
+Generating RTLIL representation for module `\OSERDESE3'.
+Generating RTLIL representation for module `\BITSLICE_CONTROL'.
+Generating RTLIL representation for module `\RIU_OR'.
+Generating RTLIL representation for module `\RX_BITSLICE'.
+Generating RTLIL representation for module `\RXTX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE_TRI'.
+Generating RTLIL representation for module `\IODELAY2'.
+Generating RTLIL representation for module `\IODRP2'.
+Generating RTLIL representation for module `\IODRP2_MCB'.
+Generating RTLIL representation for module `\ISERDES2'.
+Generating RTLIL representation for module `\OSERDES2'.
+Generating RTLIL representation for module `\IBUF_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUF_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUF_ANALOG'.
+Generating RTLIL representation for module `\IBUFE3'.
+Generating RTLIL representation for module `\IBUFDS'.
+Generating RTLIL representation for module `\IBUFDS_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUFDS_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDSE3'.
+Generating RTLIL representation for module `\IBUFDS_DPHY'.
+Generating RTLIL representation for module `\IBUFGDS'.
+Generating RTLIL representation for module `\IBUFGDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUF_DCIEN'.
+Generating RTLIL representation for module `\IOBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFE3'.
+Generating RTLIL representation for module `\IOBUFDS'.
+Generating RTLIL representation for module `\IOBUFDS_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDSE3'.
+Generating RTLIL representation for module `\OBUFDS'.
+Generating RTLIL representation for module `\OBUFDS_DPHY'.
+Generating RTLIL representation for module `\OBUFTDS'.
+Generating RTLIL representation for module `\KEEPER'.
+Generating RTLIL representation for module `\PULLDOWN'.
+Generating RTLIL representation for module `\PULLUP'.
+Generating RTLIL representation for module `\DCIRESET'.
+Generating RTLIL representation for module `\HPIO_VREF'.
+Generating RTLIL representation for module `\BUFGCE'.
+Generating RTLIL representation for module `\BUFGCE_1'.
+Generating RTLIL representation for module `\BUFGMUX'.
+Generating RTLIL representation for module `\BUFGMUX_1'.
+Generating RTLIL representation for module `\BUFGMUX_CTRL'.
+Generating RTLIL representation for module `\BUFGMUX_VIRTEX4'.
+Generating RTLIL representation for module `\BUFG_GT'.
+Generating RTLIL representation for module `\BUFG_GT_SYNC'.
+Generating RTLIL representation for module `\BUFG_PS'.
+Generating RTLIL representation for module `\BUFGCE_DIV'.
+Generating RTLIL representation for module `\BUFH'.
+Generating RTLIL representation for module `\BUFIO2'.
+Generating RTLIL representation for module `\BUFIO2_2CLK'.
+Generating RTLIL representation for module `\BUFIO2FB'.
+Generating RTLIL representation for module `\BUFPLL'.
+Generating RTLIL representation for module `\BUFPLL_MCB'.
+Generating RTLIL representation for module `\BUFIO'.
+Generating RTLIL representation for module `\BUFIODQS'.
+Generating RTLIL representation for module `\BUFR'.
+Generating RTLIL representation for module `\BUFMR'.
+Generating RTLIL representation for module `\BUFMRCE'.
+Generating RTLIL representation for module `\DCM'.
+Generating RTLIL representation for module `\DCM_SP'.
+Generating RTLIL representation for module `\DCM_CLKGEN'.
+Generating RTLIL representation for module `\DCM_ADV'.
+Generating RTLIL representation for module `\DCM_BASE'.
+Generating RTLIL representation for module `\DCM_PS'.
+Generating RTLIL representation for module `\PMCD'.
+Generating RTLIL representation for module `\PLL_ADV'.
+Generating RTLIL representation for module `\PLL_BASE'.
+Generating RTLIL representation for module `\MMCM_ADV'.
+Generating RTLIL representation for module `\MMCM_BASE'.
+Generating RTLIL representation for module `\MMCME2_ADV'.
+Generating RTLIL representation for module `\MMCME2_BASE'.
+Generating RTLIL representation for module `\PLLE2_ADV'.
+Generating RTLIL representation for module `\PLLE2_BASE'.
+Generating RTLIL representation for module `\MMCME3_ADV'.
+Generating RTLIL representation for module `\MMCME3_BASE'.
+Generating RTLIL representation for module `\PLLE3_ADV'.
+Generating RTLIL representation for module `\PLLE3_BASE'.
+Generating RTLIL representation for module `\MMCME4_ADV'.
+Generating RTLIL representation for module `\MMCME4_BASE'.
+Generating RTLIL representation for module `\PLLE4_ADV'.
+Generating RTLIL representation for module `\PLLE4_BASE'.
+Generating RTLIL representation for module `\BUFT'.
+Generating RTLIL representation for module `\IN_FIFO'.
+Generating RTLIL representation for module `\OUT_FIFO'.
+Generating RTLIL representation for module `\HARD_SYNC'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3E'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3A'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN6'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX4'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX5'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX6'.
+Generating RTLIL representation for module `\STARTUPE2'.
+Generating RTLIL representation for module `\STARTUPE3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3A'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX4'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX5'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX6'.
+Generating RTLIL representation for module `\CAPTUREE2'.
+Generating RTLIL representation for module `\ICAP_SPARTAN3A'.
+Generating RTLIL representation for module `\ICAP_SPARTAN6'.
+Generating RTLIL representation for module `\ICAP_VIRTEX4'.
+Generating RTLIL representation for module `\ICAP_VIRTEX5'.
+Generating RTLIL representation for module `\ICAP_VIRTEX6'.
+Generating RTLIL representation for module `\ICAPE2'.
+Generating RTLIL representation for module `\ICAPE3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3A'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN6'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX4'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX5'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX6'.
+Generating RTLIL representation for module `\BSCANE2'.
+Generating RTLIL representation for module `\DNA_PORT'.
+Generating RTLIL representation for module `\DNA_PORTE2'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX4'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX5'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX6'.
+Generating RTLIL representation for module `\FRAME_ECCE2'.
+Generating RTLIL representation for module `\FRAME_ECCE3'.
+Generating RTLIL representation for module `\FRAME_ECCE4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX5'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX6'.
+Generating RTLIL representation for module `\USR_ACCESSE2'.
+Generating RTLIL representation for module `\POST_CRC_INTERNAL'.
+Generating RTLIL representation for module `\SUSPEND_SYNC'.
+Generating RTLIL representation for module `\KEY_CLEAR'.
+Generating RTLIL representation for module `\MASTER_JTAG'.
+Generating RTLIL representation for module `\SPI_ACCESS'.
+Generating RTLIL representation for module `\EFUSE_USR'.
+Generating RTLIL representation for module `\SYSMON'.
+Generating RTLIL representation for module `\XADC'.
+Generating RTLIL representation for module `\SYSMONE1'.
+Generating RTLIL representation for module `\SYSMONE4'.
+Generating RTLIL representation for module `\GTPA1_DUAL'.
+Generating RTLIL representation for module `\GT11_CUSTOM'.
+Generating RTLIL representation for module `\GT11_DUAL'.
+Generating RTLIL representation for module `\GT11CLK'.
+Generating RTLIL representation for module `\GT11CLK_MGT'.
+Generating RTLIL representation for module `\GTP_DUAL'.
+Generating RTLIL representation for module `\GTX_DUAL'.
+Generating RTLIL representation for module `\CRC32'.
+Generating RTLIL representation for module `\CRC64'.
+Generating RTLIL representation for module `\GTHE1_QUAD'.
+Generating RTLIL representation for module `\GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTHE1'.
+Generating RTLIL representation for module `\GTHE2_CHANNEL'.
+Generating RTLIL representation for module `\GTHE2_COMMON'.
+Generating RTLIL representation for module `\GTPE2_CHANNEL'.
+Generating RTLIL representation for module `\GTPE2_COMMON'.
+Generating RTLIL representation for module `\GTXE2_CHANNEL'.
+Generating RTLIL representation for module `\GTXE2_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE2'.
+Generating RTLIL representation for module `\GTHE3_CHANNEL'.
+Generating RTLIL representation for module `\GTHE3_COMMON'.
+Generating RTLIL representation for module `\GTYE3_CHANNEL'.
+Generating RTLIL representation for module `\GTYE3_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3_ADV'.
+Generating RTLIL representation for module `\GTHE4_CHANNEL'.
+Generating RTLIL representation for module `\GTHE4_COMMON'.
+Generating RTLIL representation for module `\GTYE4_CHANNEL'.
+Generating RTLIL representation for module `\GTYE4_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4_ADV'.
+Generating RTLIL representation for module `\GTM_DUAL'.
+Generating RTLIL representation for module `\IBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM_ADV'.
+Generating RTLIL representation for module `\HSDAC'.
+Generating RTLIL representation for module `\HSADC'.
+Generating RTLIL representation for module `\RFDAC'.
+Generating RTLIL representation for module `\RFADC'.
+Generating RTLIL representation for module `\PCIE_A1'.
+Generating RTLIL representation for module `\PCIE_EP'.
+Generating RTLIL representation for module `\PCIE_2_0'.
+Generating RTLIL representation for module `\PCIE_2_1'.
+Generating RTLIL representation for module `\PCIE_3_0'.
+Generating RTLIL representation for module `\PCIE_3_1'.
+Generating RTLIL representation for module `\PCIE40E4'.
+Generating RTLIL representation for module `\PCIE4CE4'.
+Generating RTLIL representation for module `\EMAC'.
+Generating RTLIL representation for module `\TEMAC'.
+Generating RTLIL representation for module `\TEMAC_SINGLE'.
+Generating RTLIL representation for module `\CMAC'.
+Generating RTLIL representation for module `\CMACE4'.
+Generating RTLIL representation for module `\MCB'.
+Generating RTLIL representation for module `\HBM_REF_CLK'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_APB'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_AXI'.
+Generating RTLIL representation for module `\HBM_ONE_STACK_INTF'.
+Generating RTLIL representation for module `\HBM_TWO_STACK_INTF'.
+Generating RTLIL representation for module `\PPC405_ADV'.
+Generating RTLIL representation for module `\PPC440'.
+Generating RTLIL representation for module `\PS7'.
+Generating RTLIL representation for module `\PS8'.
+Generating RTLIL representation for module `\ILKN'.
+Generating RTLIL representation for module `\ILKNE4'.
+Generating RTLIL representation for module `\VCU'.
+Generating RTLIL representation for module `\FE'.
+Successfully finished Verilog frontend.
+
+7.3. Executing HIERARCHY pass (managing design hierarchy).
+
+7.3.1. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+
+7.3.2. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+Removed 0 unused modules.
+
+7.4. Executing PROC pass (convert processes to netlists).
+
+7.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.4.4. Executing PROC_INIT pass (extract init attributes).
+
+7.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+7.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.5. Executing TRIBUF pass.
+
+7.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.8. Executing CHECK pass (checking for obvious problems).
+Checking module fir_axi...
+Checking module fir_core...
+Found and reported 0 problems.
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.10. Executing OPT pass (performing simple optimizations).
+
+7.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+7.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.10.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7.11. Executing FSM pass (extract and optimize FSM).
+
+7.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.12. Executing OPT pass (performing simple optimizations).
+
+7.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+7.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 77 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.12.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$252_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$260_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$261_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$262_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$266_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$267_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$288_CMP0 ($eq).
+Removed top 1 bits (of 32) from port B of cell fir_axi.$procmux$292_CMP0 ($eq).
+Removed top 16 bits (of 32) from FF cell fir_axi.$auto$ff.cc:337:slice$754 ($sdffe).
+Removed top 16 bits (of 32) from wire fir_axi.wdata.
+Removed top 28 address bits (of 32) from memory init port fir_core.$auto$mem.cc:349:emit$113 ($auto$proc_rom.cc:155:do_switch$111).
+Removed top 1 bits (of 5) from port B of cell fir_core.$rtl/fir_core.v:68$eq$36 ($eq).
+Removed top 1 bits (of 41) from port A of cell fir_core.$rtl/fir_core.v:39$neg$43 ($neg).
+Removed top 25 bits (of 41) from port B of cell fir_core.$rtl/fir_core.v:40$add$45 ($add).
+Removed top 1 bits (of 41) from port A of cell fir_core.$rtl/fir_core.v:41$lt$47 ($lt).
+Removed top 31 bits (of 32) from port B of cell fir_core.$rtl/fir_core.v:41$lt$47 ($lt).
+Removed top 15 bits (of 41) from port A of cell fir_core.$rtl/fir_core.v:41$neg$49 ($neg).
+Removed top 25 bits (of 41) from port B of cell fir_core.$rtl/fir_core.v:42$gt$50 ($gt).
+Removed top 25 bits (of 41) from port B of cell fir_core.$rtl/fir_core.v:43$lt$52 ($lt).
+Removed top 1 bits (of 4) from port B of cell fir_core.$procmux$307_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fir_core.$procmux$308_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fir_core.$procmux$309_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fir_core.$procmux$310_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fir_core.$procmux$311_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fir_core.$procmux$312_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell fir_core.$procmux$313_CMP0 ($eq).
+
+7.14. Executing PEEPOPT pass (run peephole optimizers).
+
+7.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+7.16. Executing PMUX2SHIFTX pass.
+Inspecting $pmux cell fir_core/$procmux$298.
+  data width: 16 (next power-of-2 = 16, log2 = 4)
+  checking ctrl signal \tap [3:0]
+    best permutation: \tap [3:0]
+    best xor mask: 4'0000
+      0: 4'1111 -> 4'1111 -> 4'1111: \history[15]
+      1: 4'1110 -> 4'1110 -> 4'1110: \history[14]
+      2: 4'1101 -> 4'1101 -> 4'1101: \history[13]
+      3: 4'1100 -> 4'1100 -> 4'1100: \history[12]
+      4: 4'1011 -> 4'1011 -> 4'1011: \history[11]
+      5: 4'1010 -> 4'1010 -> 4'1010: \history[10]
+      6: 4'1001 -> 4'1001 -> 4'1001: \history[9]
+      7: 4'1000 -> 4'1000 -> 4'1000: \history[8]
+      8: 4'0111 -> 4'0111 -> 4'0111: \history[7]
+      9: 4'0110 -> 4'0110 -> 4'0110: \history[6]
+     10: 4'0101 -> 4'0101 -> 4'0101: \history[5]
+     11: 4'0100 -> 4'0100 -> 4'0100: \history[4]
+     12: 4'0011 -> 4'0011 -> 4'0011: \history[3]
+     13: 4'0010 -> 4'0010 -> 4'0010: \history[2]
+     14: 4'0001 -> 4'0001 -> 4'0001: \history[1]
+     15: 4'0000 -> 4'0000 -> 4'0000: \history[0]
+    choices: 16
+    min choice: 0
+    max choice: 15
+    range density: 100%
+    absolute density: 100%
+    full density: 100%
+    update to full case.
+    new min choice: 0
+    new max choice: 15
+    full case: true
+    created $shiftx cell $auto$pmux2shiftx.cc:714:execute$1959.
+Removed 16 unused cells and 16 unused wires.
+
+7.17. Executing SORT pass.
+
+7.18. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$111'[0] in module `\fir_core':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$111'[0] in module `\fir_core':
+    merged address FF to cell.
+
+7.19. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fir_axi:
+  creating $macc model for $rtl/fir_axi.v:66$add$83 ($add).
+  creating $macc model for $rtl/fir_axi.v:92$add$97 ($add).
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module fir_core:
+  creating $macc model for $rtl/fir_core.v:29$mul$7 ($mul).
+  creating $macc model for $rtl/fir_core.v:30$add$8 ($add).
+  creating $macc model for $rtl/fir_core.v:39$neg$43 ($neg).
+  creating $macc model for $rtl/fir_core.v:40$add$45 ($add).
+  creating $macc model for $rtl/fir_core.v:41$neg$49 ($neg).
+  creating $macc model for $rtl/fir_core.v:72$add$54 ($add).
+  created 0 $alu and 0 $macc cells.
+
+7.20. Executing MACCMAP pass (map $macc cells).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.22. Executing TECHMAP pass (map to technology primitives).
+
+7.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+7.22.2. Executing Verilog-2005 frontend: /share/xilinx/xc7_dsp_map.v
+Parsing Verilog input from `/share/xilinx/xc7_dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL25X18'.
+Successfully finished Verilog frontend.
+
+7.22.3. Continuing TECHMAP pass.
+Using template $paramod$98b5abf51e25760e7ff42b5f29b6a0813dd63380\_80_mul for cells of type $mul.
+Using template $paramod$f906d7f261f5ce278e10550e2aba0dd6ea30f97e$__MUL25X18 for cells of type $__MUL25X18.
+No more expansions possible.
+<suppressed ~89 debug messages>
+
+7.23. Executing OPT_EXPR pass (perform const folding).
+
+7.24. Executing WREDUCE pass (reducing word size of cells).
+
+7.25. Executing XILINX_DSP pass (pack resources into DSPs).
+Analysing fir_core.$rtl/fir_core.v:29$mul$7 for Xilinx DSP packing.
+  postadder $rtl/fir_core.v:30$add$8 ($add)
+
+  clock: \clk (posedge) ffC:$auto$ff.cc:337:slice$829
+<suppressed ~16 debug messages>
+
+7.26. Executing TECHMAP pass (map to technology primitives).
+
+7.26.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+7.26.2. Executing Verilog-2005 frontend: /share/cmp2lcu.v
+Parsing Verilog input from `/share/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+7.26.3. Continuing TECHMAP pass.
+Using template $paramod$f5a484b27b353a8b3361a2774365aae3358485e4\_80_lcu_cmp_ for cells of type $lt.
+Using template $paramod$22fd2218f295e15bb88997268dcb89ed4ebc7363\_80_lcu_cmp_ for cells of type $gt.
+Using template $paramod$887ace0abc5dc3279b6d6e0f04c17ba9ce0fed2b\_80_lcu_cmp_ for cells of type $lt.
+Using template $paramod$54baa4c6a04693fe8c30b664e90c54ac8c5300d9\_80_lcu_cmp_ for cells of type $gt.
+Using template $paramod$c4447eeddbf2fb60b1ab313d6b38eaaf44287f79$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9c407a4105ea7447b0c4d5d1207614f42e802934\_80_lcu_cmp_ for cells of type $gt.
+Using template $paramod$690d8ea74ecf6408e8c1e2bb9380c8e49ffc4048$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1412e07f5aa79ddc5e7fbb8fb8a285abca4bdda2$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1e83791a9a913fe324b8ff1e030d575aca1c9eac$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8644f4c06346608a554bcb86508adbbdc739209c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b6878a9a82bef42a0fa7626058cfcc133e513759$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d9a3cea5912de407c0b3cac22c436a4007b2dd50$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$cc73a2905313b1c1803bedf88bc8ab70fd450e0f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$687744e9ee636b824c8b6f6185cddae750ae465c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b7a1a0fb6190053c5517d560562c71781420dfd8$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$0894f1fa5530f44104ceba7d8342666fb90820ff$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9bed568a6ad01980faccaeb6907b31d7709bf6d5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$cdec788f38407edb03bd82c5d42fe812792ff4b1$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$687a0a22fbcedc8560082f0d2a04beaa65e61015$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$916ed7d14e346a4111878fe3d37491cc7e1bbd88$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$370eed32bd01afd66229957ba00ac41eca8153fa$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$7116141bb96497b14b78d62e37d052d18c973a07$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1ab3919c684113f5119248962496ce8eb6602f40$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c3bbf8323de8c39e4b269a6acee343050d4bb240$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$7eaa951f82bdde6a6e42c9d0f4536fcd6e8e5497$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$4d3ec1f970b298c5eeafa2e21b6011613d77a9d6$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9dbaf18c453fa97486632099f9581e636c7203c3$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$74f2516ff06dc3c8e5484643baa0ba198516eaf9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$6c25ff7f8e783f79c405fd0c42b2597669cedb8c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$971b48d3829c72b6d8ef5b56c2961aa6340c0bbc$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$09847fdc26ccaecc340bf550964ae6801ee2436f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c95744dc367efbfbe7d2081597c3a0169f5870fa$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$f136ebea4267f93943cdceb4c1493dd44c0405ca$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c0ecb81fddc80797edcfb04e7a1a281b3d6064df$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9cfadeb5bfece2350d53d167c0ce9ba2f62d381e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$40edbd474b7f308c9c640a465aea33728b6a5a72$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9ddcf05d5b3be2ce60e4104194f97df17baa4fbd$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$7d7504f804594e1c71415222b3aaf6ab507caf4e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$75a9abe9e361d47d317c78ec340eec645e1921f3$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$f63316bbee58eac3b78c38a2df86df79aaf3ef4c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5122a9d4a492e2ca2c47909ec012ffaf14034cab$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b5050194db95447e94ad996a775ccab5caf5215d$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c77db2c01b1b2ee439cd541063c13f78cad0f6c9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$4baa811ec642a550acfc34140e6e6e752502b24a$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9f7f864ace0d21f4d17b37ec016e2fe8581b9572$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$bcc3b89f1d192a636267ffc7237c83b1dd5be5d7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2ce6b12686eb630583b23601cbbca7ddfcf3b873$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$ec42eca4a6a41f6b6ac5337f4da231c0d26d3249$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$721b557b960dbad1985fb96213674e72ad003cbb$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$bb6c31bdd0f7fa642703a7838f68c3ad2b68d944$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$0c45d00032c20fdbe58c8605379ccf185d2ee68e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$40ec89baa98495623c504f5db4db3e49bfafb8c9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a3664f7ed12f2c6afa47ce24505f857798bf6a06$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$e861d4f627c974328989b9ce3f98b9c80089a0d8$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$dd124ac171fa3b946fd0e1a22af055fadb541c83$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1edc7b465558d09afeb4ed5dfbe3da7ba61829f3$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$6c8e27c21491f591076c5a667eee4f06cc6a7efd$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$314dbb570beefda2992cf1ca07f2af119d627b3f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$ed4f0640e7992ca9b7b48cac6cce1784e9f0c723$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8fe3bd46afb8a593c040832299f783932d894117$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a370c6cc3aeb53e004e678136cf33b466b7802b8$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$e5a87e5f0e9bc0534ac976cca5d5c81adb5e7cd4$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$575250529469eb35b6622e8d256d522028749c60$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$3d5ebc355a0d925eb5e76f81660c88b93abef22b$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8e6beddd598d51fa412582d58658bb455bf7f9f2$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2fac20c1e37f17b6a84ba1a07445f9cd89df00a4$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$360d879ba34a44cbde4399f0429f2de369b47a73$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1aa21aba937f6b52d43434cae594373f02052ff7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$af1b0d634e36157fa35fec521b95802cf8e4439e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c559c8a8b8fee91af11ada35f450aa8eaa99cf5f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b94d252d91a03b90b23c98a6a6bb09cf8155ac9e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$522589eeb5165c6176f2b28e7a7a36d274ff56dd$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$031b9d35b59b82cbdc0edeffa93bd5b9e54e6ee4$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$e37007f9eb56f21b51babb6d6adf4a074ebd3666$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a8aee713a3555b6312ec3de590e61890a9865798$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9deb4c7662c22d5ba87bf557c317edbec4914d84$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5b2e4b2027f890c1abc7cc1bb84a62a6e813e7d7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c6c5b5aa15b22dcf7ddf9cef5faec7a88840a0dc$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$33ea6a486c9455afcf38796228b5abe56e7e1df1$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c5746e686dab7d965e6f93a7faaf0f523ceae027$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$f75d69ed9a61cacf639060c9714c2a7d2b01fe97$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a8124a8b52119a390e05d9225562df760017c349$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b008a30d7837f6b3a2f7c52ee2f4d61f47039f83$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$11424dc716f2a440c800d586a5b9dd171c8ba35c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9cdc3cb6fb3bff0690c2fcda33cfb04a2de1d32c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$06e1eabf075ac38ed9d6bae2fda0d6ef7a118dfe$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8f0fbaa3fd41e2d9f9aee66af12cf7ad1a23ae55$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c451fb3bd6201951d69b638b0027e348c035e15f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d2788ddc1cc13821b779b94df8570c4322f1879c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a3fc0217ea93598b55f768bd9317f22a3e3831e5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$fa203e583185f841b6f5cdfcd3a7e786814071e5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$3a9adff657e5c4f932fb2e7baadeb555d7a4dba9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$af17880e1939fcd864b779a2855a859ecc3abd89$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d9931c341b8fa8778dbb759178d84ad8fad2cbac$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$39f25583b20014225f021ef08dae04e4885f4063$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$21ba547917efd6216ba6d2384f85c2aac3ace987$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b02bd4e7caebc03c107a523aefb59b37dcbabe7d$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$79409d0fe94b246bc15e501305ea4c049a3f629a$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$4a511bf77da89ae53ebfd4a3cae9a654176f3efc$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$220db4c4e9f79fb1986fee55d9d209ba2c7fe25b$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d587255cea846f80ca4febf6f608f6225bf4d3f8$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2b3c66396a1b9ad5e80f994e9561c2157e217944$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$e3aa3e4bbff396fb2a050a1f6e2e219d1583fce4$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$374762c404c9cbb6a8cd0b2c19fbe48a57e0d96d$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a58db120034d60f0b463c3928711e777bca74555$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$4a5cdbbf6a68381df9a8322802d0f3ba3a6fce73$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5f6e16759393df47f5e8b1da6c18387c9160986c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1227d6d860f69d1a9c391cf1dda9d82e66e3ed60$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$cd2f4e6d689e38eded8ef7adfac0de34ee05c224$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2c6fff97f5fc06f378d79e06de90a46c76078443$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d3bfb337fdba934d9a5aca2093ddb931a32ccabe$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$25b2710a408af7247340de6af2da08faeebb2352$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b13ba1224335cc1c08993f720f6e90a086abfd74$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$ed0bbe26e297515d8d16523dfe87913513d02d77$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5b5d398c0b6586e1041c9b5a3680533e0d1cb9f7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$7ce7ec10ccde125aed0a2f06f8d6da3185fb1747$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$dc2690cf1e18ec35df2205dc774a7ce1677ab89e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b954e4bb8a36b0d4e7b30de5244179f5399c6c1b$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$06bec6725e3757c458e65e9d39a272342e5df336$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$804549d44438d8c7bf0e0422319af1dfa3288fc3$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$a8212292531f443a65db634cff42c9a296ca7e4e$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$33b160235ed08fc72df5de3aa2f1423fb750e999$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$65ba1e19c563ca7188b8e826d3ed3b65857ee642$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$aea02d5f9168845749d0e8f8455f1434d29f00d5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9a31866e04aa9626bf3837d8aea4b5ed08438713$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$ef1f8cafbb76e9ea7549167e3340fa27e7169790$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$493546e77e3ad13b04a1ebaa0f030e6509fc58b7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$f4440535e29f90defc1293fb3e38c5232bc47ef1$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c690e5a7fb54bfc7a9a205bf109cdcdf9486f116$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c733a87df61a13c5e81581d1f70c8610baa92f32$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1954783e1be740baf2d55844f1b4532e9d30d9c9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$96111d27259ad4a4666f9e5c39fa3c1ac8b15303$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$94311928720bcc4f61a448aa9a354377a49eb2a8$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$65be8cdf05367cb9eea0129ea696564744b0da36$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$6da474b38365eeb9e5e89cbeba9754f77a1542a5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8378dc9a4f74795fae4f40eb9d202b3429dad526$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$1e976f71411c8f1f9c3ecf10bb6e647105f26e13$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$deb5a33eedf9f6a06e4aaefba3266b1e5795099c$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$552a170c8eb857432e78f856e9cc8c17681ab4d7$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$50a31c9bd8831ff0c9817807ad4f65c48c5b109f$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2f04ed942be5110f163aeba13c2776d534942e5b$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$d462d59232161928a4575be30fddfb808dd7fd70$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$8c9a7bcda8e699f6c459ed2dfec9cfc741a6a6e5$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5ba716932e6ce7fe1c51b39576b458a1f024ccf0$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$2af0121c8396f183538055d7237db1722ec690b9$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$fb90b07a9bf6c325b1307836ac301affd1a1eaf0$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b62007af5191712853fe78162b6b39b3f23eadf5$__CMP2LCU for cells of type $__CMP2LCU.
+No more expansions possible.
+<suppressed ~3516 debug messages>
+
+7.27. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fir_axi:
+  creating $macc model for $rtl/fir_axi.v:66$add$83 ($add).
+  creating $macc model for $rtl/fir_axi.v:92$add$97 ($add).
+  creating $alu model for $macc $rtl/fir_axi.v:92$add$97.
+  creating $alu model for $macc $rtl/fir_axi.v:66$add$83.
+  creating $alu cell for $rtl/fir_axi.v:66$add$83: $auto$alumacc.cc:578:replace_alu$2724
+  creating $alu cell for $rtl/fir_axi.v:92$add$97: $auto$alumacc.cc:578:replace_alu$2727
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module fir_core:
+  creating $macc model for $rtl/fir_core.v:39$neg$43 ($neg).
+  creating $macc model for $rtl/fir_core.v:40$add$45 ($add).
+  creating $macc model for $rtl/fir_core.v:41$neg$49 ($neg).
+  creating $macc model for $rtl/fir_core.v:72$add$54 ($add).
+  creating $alu model for $macc $rtl/fir_core.v:72$add$54.
+  creating $alu model for $macc $rtl/fir_core.v:40$add$45.
+  creating $macc cell for $rtl/fir_core.v:41$neg$49: $auto$alumacc.cc:427:replace_macc$2730
+  creating $macc cell for $rtl/fir_core.v:39$neg$43: $auto$alumacc.cc:427:replace_macc$2731
+  creating $alu cell for $rtl/fir_core.v:40$add$45: $auto$alumacc.cc:578:replace_alu$2732
+  creating $alu cell for $rtl/fir_core.v:72$add$54: $auto$alumacc.cc:578:replace_alu$2735
+  created 2 $alu and 2 $macc cells.
+
+7.28. Executing SHARE pass (SAT-based resource sharing).
+
+7.29. Executing OPT pass (performing simple optimizations).
+
+7.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+<suppressed ~466 debug messages>
+
+7.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 407 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 327 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~240 debug messages>
+Removed a total of 80 cells.
+
+7.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/18 on $pmux $procmux$298.
+    dead port 2/18 on $pmux $procmux$298.
+    dead port 3/18 on $pmux $procmux$298.
+    dead port 4/18 on $pmux $procmux$298.
+    dead port 5/18 on $pmux $procmux$298.
+    dead port 6/18 on $pmux $procmux$298.
+    dead port 7/18 on $pmux $procmux$298.
+    dead port 8/18 on $pmux $procmux$298.
+    dead port 9/18 on $pmux $procmux$298.
+    dead port 10/18 on $pmux $procmux$298.
+    dead port 11/18 on $pmux $procmux$298.
+    dead port 12/18 on $pmux $procmux$298.
+    dead port 13/18 on $pmux $procmux$298.
+    dead port 14/18 on $pmux $procmux$298.
+    dead port 15/18 on $pmux $procmux$298.
+    dead port 16/18 on $pmux $procmux$298.
+    dead port 18/18 on $pmux $procmux$298.
+Removed 17 multiplexer ports.
+<suppressed ~71 debug messages>
+
+7.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 326 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 1 unused cells and 1781 unused wires.
+<suppressed ~4 debug messages>
+
+7.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.29.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.29.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
+
+7.29.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.29.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 106 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 325 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.29.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.29.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.29.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.29.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.30. Executing MEMORY pass.
+
+7.30.1. Executing OPT_MEM pass (optimize memories).
+fir_core.$auto$proc_rom.cc:155:do_switch$111: removing const-1 lane 9
+Performed a total of 1 transformations.
+
+7.30.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.30.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.30.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.30.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.30.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.30.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.30.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.30.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.32. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+using FF mapping for memory fir_core.$auto$proc_rom.cc:155:do_switch$111
+<suppressed ~202 debug messages>
+
+7.33. Executing TECHMAP pass (map to technology primitives).
+
+7.33.1. Executing Verilog-2005 frontend: /share/xilinx/lutrams_xc5v_map.v
+Parsing Verilog input from `/share/xilinx/lutrams_xc5v_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_DP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_QP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_OP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SDP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_64X8SW_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_32X16DR8_'.
+Successfully finished Verilog frontend.
+
+7.33.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+7.34. Executing TECHMAP pass (map to technology primitives).
+
+7.34.1. Executing Verilog-2005 frontend: /share/xilinx/brams_xc6v_map.v
+Parsing Verilog input from `/share/xilinx/brams_xc6v_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_TDP_'.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_SDP_'.
+Successfully finished Verilog frontend.
+
+7.34.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.35. Executing OPT pass (performing simple optimizations).
+
+7.35.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+<suppressed ~14 debug messages>
+Optimizing module fir_core.
+<suppressed ~9 debug messages>
+
+7.35.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 96 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 95 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\fir_core'.
+Computing hashes of 321 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 320 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~3 debug messages>
+Removed a total of 2 cells.
+
+7.35.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 1-bit at position 0 on $auto$opt_mem.cc:128:execute$2900 ($dff) from module fir_core.
+
+7.35.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~2 debug messages>
+
+7.35.5. Rerunning OPT passes. (Removed registers in this run.)
+
+7.35.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.35.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 95 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 319 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.35.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.35.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.35.10. Finished fast OPT passes.
+
+7.36. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$111 in module \fir_core:
+  created 16 $dff cells and 0 static cells of width 15.
+Extracted data FF from read port 0 of fir_core.$auto$proc_rom.cc:155:do_switch$111: $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+7.37. Executing OPT pass (performing simple optimizations).
+
+7.37.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.37.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 95 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 334 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.37.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~57 debug messages>
+
+7.37.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+    Consolidated identical input bits for $mux cell $procmux$248:
+      Old ports: A=2'10, B=2'00, Y=$procmux$248_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$248_Y [1]
+      New connections: $procmux$248_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$264:
+      Old ports: A=0, B={ \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result [15] \core_result }, Y=$procmux$264_Y
+      New ports: A=16'0000000000000000, B=\core_result, Y=$procmux$264_Y [15:0]
+      New connections: $procmux$264_Y [31:16] = { $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] $procmux$264_Y [15] }
+    Consolidated identical input bits for $mux cell $procmux$282:
+      Old ports: A=2'00, B=2'10, Y=$procmux$282_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$282_Y [1]
+      New connections: $procmux$282_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$290:
+      Old ports: A=2'00, B=2'10, Y=$procmux$290_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$290_Y [1]
+      New connections: $procmux$290_Y [0] = 1'0
+  Optimizing cells in module \fir_axi.
+    Consolidated identical input bits for $pmux cell $procmux$243:
+      Old ports: A=2'10, B={ 2'00 $procmux$248_Y }, Y=$procmux$243_Y
+      New ports: A=1'1, B={ 1'0 $procmux$248_Y [1] }, Y=$procmux$243_Y [1]
+      New connections: $procmux$243_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$285:
+      Old ports: A=$procmux$282_Y, B=2'00, Y=$procmux$285_Y
+      New ports: A=$procmux$282_Y [1], B=1'0, Y=$procmux$285_Y [1]
+      New connections: $procmux$285_Y [0] = 1'0
+  Optimizing cells in module \fir_axi.
+    Consolidated identical input bits for $pmux cell $procmux$287:
+      Old ports: A=2'10, B={ $procmux$290_Y $procmux$285_Y }, Y=$procmux$287_Y
+      New ports: A=1'1, B={ $procmux$290_Y [1] $procmux$285_Y [1] }, Y=$procmux$287_Y [1]
+      New connections: $procmux$287_Y [0] = 1'0
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][6]$2941:
+      Old ports: A=15'111111010100000, B=15'111111001101010, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [14:8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [6:2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [0] } = { 7'1111110 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [1] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][5]$2938:
+      Old ports: A=15'000010110010001, B=15'000000010011101, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [14:9] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [7:3] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [1:0] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [8] 5'01001 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [2] 2'01 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][4]$2935:
+      Old ports: A=15'000111011001101, B=15'000101011010110, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [14:2] = { 4'0001 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [0] 5'10110 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [1:0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][3]$2932:
+      Old ports: A=15'000101011010110, B=15'000111011001101, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [14:2] = { 4'0001 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [0] 5'10110 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [1:0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][2]$2929:
+      Old ports: A=15'000000010011101, B=15'000010110010001, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [14:9] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [7:3] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [1:0] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [8] 5'01001 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [2] 2'01 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][1]$2926:
+      Old ports: A=15'111111001101010, B=15'111111010100000, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [14:8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [6:2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [0] } = { 7'1111110 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [1] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][0]$2923:
+      Old ports: A=15'111111111010110, B=15'111111101001111, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [4] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [14:5] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [3:1] } = { 7'1111111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [4] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][3][7]$2944:
+      Old ports: A=15'111111101001111, B=15'111111111010110, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [4] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [14:5] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [3:1] } = { 7'1111111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [4] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [0] 2'11 }
+  Optimizing cells in module \fir_core.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$2920:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [7] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$a$2921 [1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [4] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [4] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [0] 2'11 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][3]$b$2922 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [5:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [14:8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [6] } = { 6'111111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [2:1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$2917:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [0] 2'01 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [1:0] 1'1 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$a$2918 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [8] 2'01 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][2]$b$2919 [2] 2'01 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [10] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [4:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [14:11] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [9] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [5] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [6] 2'10 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$2914:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [8] 2'01 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$a$2915 [2] 2'01 }, B={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [0] 2'01 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [1:0] 1'1 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][1]$b$2916 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [10] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [4:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [14:11] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [9] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [5] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [6] 2'10 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$2911:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [4] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [4] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [0] 2'11 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$a$2912 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [7] 2'10 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][2][0]$b$2913 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [5:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [14:8] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [6] } = { 6'111111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [2:1] }
+  Optimizing cells in module \fir_core.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$2908:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [10] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$a$2909 [4:0] }, B={ 3'111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [1] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][1]$b$2910 [5:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [10:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [14:13] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [11] } = { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [9] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$2905:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907, Y=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903
+      New ports: A={ 3'111 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [2] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [7] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [1] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$a$2906 [5:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [10] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [6] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][1][0]$b$2907 [4:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [10:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [14:13] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [11] } = { $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [9] }
+  Optimizing cells in module \fir_core.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$2902:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903, B=$memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904, Y=$$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$a$2903 [10:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [12] $memory$auto$proc_rom.cc:155:do_switch$111$rdmux[0][0][0]$b$2904 [10:0] }, Y={ $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [12] $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [10:0] }
+      New connections: { $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [14:13] $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [11] } = { $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [12] $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [12] $$auto$proc_rom.cc:155:do_switch$111$rdreg[0]$d [9] }
+  Optimizing cells in module \fir_core.
+Performed a total of 22 changes.
+
+7.37.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 95 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 334 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 328 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+7.37.6. Executing OPT_SHARE pass.
+
+7.37.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$726 ($sdffe) from module fir_axi.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$734 ($sdffe) from module fir_axi.
+
+7.37.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+7.37.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+<suppressed ~3 debug messages>
+Optimizing module fir_core.
+
+7.37.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.37.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.37.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.37.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 93 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 328 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.37.14. Executing OPT_SHARE pass.
+
+7.37.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.37.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.37.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.37.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.37.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.37.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_axi.
+  Optimizing cells in module \fir_core.
+Performed a total of 0 changes.
+
+7.37.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 93 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Finding identical cells in module `\fir_core'.
+Computing hashes of 328 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Removed a total of 0 cells.
+
+7.37.22. Executing OPT_SHARE pass.
+
+7.37.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.37.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+
+7.37.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+
+7.37.26. Finished fast OPT passes. (There is nothing left to do.)
+
+7.38. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+7.39. Executing TECHMAP pass (map to technology primitives).
+
+7.39.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.39.2. Executing Verilog-2005 frontend: /share/xilinx/arith_map.v
+Parsing Verilog input from `/share/xilinx/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_xilinx_lcu'.
+Generating RTLIL representation for module `\_80_xilinx_alu'.
+Successfully finished Verilog frontend.
+
+7.39.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod\_80_xilinx_lcu\WIDTH=s32'00000000000000000000000000000111 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$constmap:47f93fba2d9293ab81044b0fe628d7959bf82ded$paramod$3ea1665181fc559e6f8aa3d4ed19fba269593902\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub $rtl/fir_core.v:40$add$45_Y [40:15] (26 bits, signed)
+  sub \sum (40 bits, signed)
+Using template $paramod$79b4d237296456f575753f77ef166740379ec82f\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$dc0221a2a96b9a3332b558976e5bfbf541a5f8d8\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$b3ed48ab72d751d5c20b6cd2f44f2464aad2fb87\_80_xilinx_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod$d735c1bd8e4aaeb55e846141d44dc1e2c1104582\_80_xilinx_alu for cells of type $alu.
+No more expansions possible.
+<suppressed ~887 debug messages>
+
+7.40. Executing OPT pass (performing simple optimizations).
+
+7.40.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+<suppressed ~581 debug messages>
+Optimizing module fir_core.
+<suppressed ~345 debug messages>
+
+7.40.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 1068 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 942 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 899 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 872 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 860 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 854 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+<suppressed ~642 debug messages>
+Finding identical cells in module `\fir_core'.
+Computing hashes of 1985 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 1905 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 1899 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~258 debug messages>
+Removed a total of 300 cells.
+
+7.40.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.40.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_axi..
+Finding unused cells or wires in module \fir_core..
+Removed 887 unused cells and 428 unused wires.
+<suppressed ~889 debug messages>
+
+7.40.5. Finished fast OPT passes.
+
+7.41. Executing TECHMAP pass (map to technology primitives).
+
+7.41.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.41.2. Executing Verilog-2005 frontend: /share/xilinx/cells_map.v
+Parsing Verilog input from `/share/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+7.41.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~80 debug messages>
+
+7.42. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+7.43. Executing TECHMAP pass (map to technology primitives).
+
+7.43.1. Executing Verilog-2005 frontend: /share/xilinx/ff_map.v
+Parsing Verilog input from `/share/xilinx/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFSRE_NPPP_'.
+Generating RTLIL representation for module `$_DFFSRE_PPPP_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NPP_'.
+Generating RTLIL representation for module `$_DLATCH_PPP_'.
+Successfully finished Verilog frontend.
+
+7.43.2. Continuing TECHMAP pass.
+Using template $paramod$_SDFFE_PP0P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~491 debug messages>
+
+7.44. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_axi.
+Optimizing module fir_core.
+<suppressed ~1 debug messages>
+
+7.45. Executing Verilog-2005 frontend: /share/xilinx/abc9_model.v
+Parsing Verilog input from `/share/xilinx/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+7.46. Executing ABC9 pass.
+
+7.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module fir_axi.
+Found 0 SCCs in module fir_core.
+Found 0 SCCs.
+
+7.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.5. Executing TECHMAP pass (map to technology primitives).
+
+7.46.5.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~508 debug messages>
+
+7.46.6. Executing OPT pass (performing simple optimizations).
+
+7.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+7.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+7.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+7.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+7.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+7.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+7.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+7.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7.46.7. Executing TECHMAP pass (map to technology primitives).
+
+7.46.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+Parsing Verilog input from `/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+7.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+7.46.8. Executing Verilog-2005 frontend: /share/abc9_model.v
+Parsing Verilog input from `/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+7.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~52 debug messages>
+
+7.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+7.46.12. Executing TECHMAP pass (map to technology primitives).
+
+7.46.12.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.46.12.2. Continuing TECHMAP pass.
+Using template CARRY4 for cells of type CARRY4.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~530 debug messages>
+
+7.46.13. Executing OPT pass (performing simple optimizations).
+
+7.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_core.
+Optimizing module fir_axi.
+
+7.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_core'.
+Computing hashes of 62 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Computing hashes of 61 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 62 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Computing hashes of 61 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+<suppressed ~3 debug messages>
+Removed a total of 2 cells.
+
+7.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_core.
+  Optimizing cells in module \fir_axi.
+Performed a total of 0 changes.
+
+7.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_core'.
+Computing hashes of 61 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 61 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Removed a total of 0 cells.
+
+7.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_core..
+Finding unused cells or wires in module \fir_axi..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~6 debug messages>
+
+7.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_core.
+Optimizing module fir_axi.
+
+7.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fir_axi..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_core.
+  Optimizing cells in module \fir_axi.
+Performed a total of 0 changes.
+
+7.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_core'.
+Computing hashes of 61 cells of `\fir_core'.
+Finding duplicate cells in `\fir_core'.
+Finding identical cells in module `\fir_axi'.
+Computing hashes of 61 cells of `\fir_axi'.
+Finding duplicate cells in `\fir_axi'.
+Removed a total of 0 cells.
+
+7.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_core..
+Finding unused cells or wires in module \fir_axi..
+
+7.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_core.
+Optimizing module fir_axi.
+
+7.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.46.14. Executing AIGMAP pass (map logic to AIG).
+Module fir_axi: replaced 446 cells with 2513 new cells, skipped 515 cells.
+  replaced 2 cell types:
+     243 $_MUX_
+     203 $_OR_
+  not replaced 5 cell types:
+     116 $_AND_
+     209 $_NOT_
+     173 FDRE
+       1 fir_core
+      16 CARRY4
+Module fir_core: replaced 454 cells with 3037 new cells, skipped 941 cells.
+  replaced 2 cell types:
+     407 $_MUX_
+      47 $_OR_
+  not replaced 6 cell types:
+     160 $_AND_
+     404 $_NOT_
+     291 FDRE
+      37 CARRY4
+       1 $paramod$9846eadc2eacea151c47f4e6e8a6c6c47b522d83\DSP48E1
+      48 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000010101000
+
+7.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.14.3. Executing XAIGER2 backend.
+<suppressed ~200 debug messages>
+Extracted 1254 AND gates and 0 wires from module `fir_axi' to a netlist network with 433 inputs and 876 outputs.
+
+7.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+7.46.14.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+
+7.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 772 unused cells and 1484 unused wires.
+
+7.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      168
+ABC RESULTS:           \CARRY4 cells:       16
+ABC RESULTS:           input signals:       62
+ABC RESULTS:          output signals:        8
+<suppressed ~1021 debug messages>
+Removing temp directory.
+
+7.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.46.14.3. Executing XAIGER2 backend.
+<suppressed ~411 debug messages>
+Extracted 2028 AND gates and 0 wires from module `fir_core' to a netlist network with 703 inputs and 1674 outputs.
+
+7.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+7.46.14.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+
+7.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 1857 unused cells and 2971 unused wires.
+
+7.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      268
+ABC RESULTS:           \CARRY4 cells:       30
+ABC RESULTS:           input signals:       52
+ABC RESULTS:          output signals:        4
+<suppressed ~1622 debug messages>
+Removing temp directory.
+
+7.46.15. Executing TECHMAP pass (map to technology primitives).
+
+7.46.15.1. Executing Verilog-2005 frontend: /share/abc9_unmap.v
+Parsing Verilog input from `/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+7.46.15.2. Continuing TECHMAP pass.
+Using template $paramod$9846eadc2eacea151c47f4e6e8a6c6c47b522d83\DSP48E1 for cells of type $paramod$9846eadc2eacea151c47f4e6e8a6c6c47b522d83\DSP48E1.
+No more expansions possible.
+<suppressed ~8 debug messages>
+Removed 101 unused cells and 3266 unused wires.
+
+7.47. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+7.48. Executing TECHMAP pass (map to technology primitives).
+
+7.48.1. Executing Verilog-2005 frontend: /share/xilinx/lut_map.v
+Parsing Verilog input from `/share/xilinx/lut_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+7.48.2. Executing Verilog-2005 frontend: /share/xilinx/cells_map.v
+Parsing Verilog input from `/share/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+7.48.3. Continuing TECHMAP pass.
+Using template $paramod$7c383a9b1907df6c294bb9bfc4fa7c03bfa3bb40$lut for cells of type $lut.
+Using template $paramod$452467d43e4b065d6cedb529792aa854b54ad305$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011011 for cells of type $lut.
+Using template $paramod$ec8f389d3b0c4ac15bc66a5f07b2ffe4e8f89d74$lut for cells of type $lut.
+Using template $paramod$d2ef43814113ff73f9ebc73be6b7b228fcced45d$lut for cells of type $lut.
+Using template $paramod$d8b741bf6e42b94c6a5307303e36f5dbff9c3b8e$lut for cells of type $lut.
+Using template $paramod$7e9df0afb32b76fe5fce0691b8752aca650057fa$lut for cells of type $lut.
+Using template $paramod$ea36bd5fe47297df065c2abf5033329f95c6a5a8$lut for cells of type $lut.
+Using template $paramod$e1d5a536f4d3004b22d62e32cca1a9e2d5c6ff52$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$b45e5cb971154e30a797eecb0461619c3eeae12d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000110 for cells of type $lut.
+Using template $paramod$bd20f2ac55a540f6deeb0b808d95b1c8c0adc959$lut for cells of type $lut.
+Using template $paramod$d2706028118fd005e7450620f296d5b71156007d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$338f9c9909b2a286c00299d20ac00df2cd328af6$lut for cells of type $lut.
+Using template $paramod$3a76ae1ac16567d84de882ad5b89dd62763f5d7e$lut for cells of type $lut.
+Using template $paramod$958547095c33c8090cca1b0480fed48ab955dca2$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$7222cd23fc5ce18476901eb3487ce614390ed7ea$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100111 for cells of type $lut.
+Using template $paramod$a7c07944e10969b2e1fd563a5b72f89493cb3705$lut for cells of type $lut.
+Using template $paramod$f5c5f595015aee4de78d8a59fd7b7003b8956fde$lut for cells of type $lut.
+Using template $paramod$833636b5400d54524f41406e0dea49401dc1f957$lut for cells of type $lut.
+Using template $paramod$872def176acf0af46aee1a4df67a9291309e3c01$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01111110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111101 for cells of type $lut.
+Using template $paramod$63114da772fb28945ba24699e32f1e30ca7142f4$lut for cells of type $lut.
+Using template $paramod$73cf2e00d8ae7ed316d2e010d41d6e5ab8cfea03$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000111 for cells of type $lut.
+Using template $paramod$d315acbf930db7c20b3f4ac2dad3b7982b1f437c$lut for cells of type $lut.
+Using template $paramod$fe70bb3280659663b8fa2b45f42fda9ccf4ccfaa$lut for cells of type $lut.
+Using template $paramod$7bb6a37e65823eeb4b38c370fec30ab082759a14$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$8adf7fbd410d2cc654c288d5be5f7508ee8809b0$lut for cells of type $lut.
+Using template $paramod$cc057be110ecaa0376f0503ca17ee2e9032164ca$lut for cells of type $lut.
+Using template $paramod$1f8dd3815e30dfa1d340c86d19e460ecbfad641b$lut for cells of type $lut.
+Using template $paramod$2e2222461fa8d6f04456b90983e68514b0e7e272$lut for cells of type $lut.
+Using template $paramod$503ac9843cbde9570521cf79f8badd57afaa114a$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$2ba51c7bf234f9ce3d769281ed286d6830810ff5$lut for cells of type $lut.
+Using template $paramod$22102e8ed341883bddc415a72e442969767739b5$lut for cells of type $lut.
+Using template $paramod$57ec4505ad53c4cba55734e6aee8b110d81a0dfb$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001110 for cells of type $lut.
+Using template $paramod$947c0e325dbea579af75ddcf99d94c5386ce8931$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$eb0fe0d011cc768c91be060c3cdaf5cefa8f62ea$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000010 for cells of type $lut.
+Using template $paramod$b052329b8bf5ec0f11aac2bd0e6b765880bba6a9$lut for cells of type $lut.
+Using template $paramod$1ad9ca75a5e52e69f39f16c0b8ffb14773a0b7f2$lut for cells of type $lut.
+Using template $paramod$eff1518ba71ef0ec7d7d7af44718b74e502be9e3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
+Using template $paramod$1b9dbc00e7bf23b9b8283749278492c38b630888$lut for cells of type $lut.
+Using template $paramod$c6a234b1fd9b047d8452094c01e2bc4b0dcb4298$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644$lut for cells of type $lut.
+Using template $paramod$a9ba23df824f693c44e722629fd8c1fae157385c$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$eba7de026ff587370e320127e266317dae097a89$lut for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$8833253c105c1f3ff9a03a20302d6d0a2f4d9c5b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$a2bd176573c832d58ac492bb7196fe1c1c9b5fcc$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$9ae0f136c9ed34a2deb323e9b2a3a520eea61514$lut for cells of type $lut.
+Using template $paramod$7fd6b83cb740d5b1418573ac55cff8549f09facf$lut for cells of type $lut.
+Using template $paramod$fe8eccdd19a404d0a46e5935fa86cd8a304f0fbe$lut for cells of type $lut.
+Using template $paramod$9cf044275e70b6dc34d2f815a6f8ffc23f9694a0$lut for cells of type $lut.
+Using template $paramod$fb39f791e6499b329eec6d36e3e9a2a0e4fecf11$lut for cells of type $lut.
+Using template $paramod$941a864b272aa2fbd4e684a142e9e1aef7a7edc4$lut for cells of type $lut.
+Using template $paramod$507b13821358030b2cc1abf1666fbb9507918fe1$lut for cells of type $lut.
+Using template $paramod$a7dad16c080c08c1647c7e1b9706a59a123d8bcd$lut for cells of type $lut.
+Using template $paramod$33e58adf67c6b686a154c9ce8ebbc4b04b8cabc5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$0f6a5b2d703b48519c07dd3bf95386222f32fadd$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$f850b20bed8a2975a0386aa496730fbcbdee0bb2$lut for cells of type $lut.
+Using template $paramod$3b5b4efb8d3620dcbbb946e7e54e0ff6f460dd44$lut for cells of type $lut.
+Using template $paramod$71d09d8354f5555fb54ab0bd4f3934a22c793990$lut for cells of type $lut.
+Using template $paramod$5b8e2776670626c4a1bcd1902d134affd73e4e2b$lut for cells of type $lut.
+Using template $paramod$e0c2e8044c6fd8df4d70014403660af705d42ec7$lut for cells of type $lut.
+Using template $paramod$d1a7b61e88adee1a4b34d7b89f9eb0d023b218cc$lut for cells of type $lut.
+Using template $paramod$61594d0f3b142edd1b56a1b06b880d35bf44947b$lut for cells of type $lut.
+Using template $paramod$36fb954fd1469be7711f3f35d1cf4254787dc9a4$lut for cells of type $lut.
+Using template $paramod$c79843a7a21eda73c585e76a35dd51b0a4d6fd36$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01111111 for cells of type $lut.
+Using template $paramod$3e63470ea7a06b3eefdfb990254dd83d20fa13a7$lut for cells of type $lut.
+Using template $paramod$267bf51f643fd50507d05eca65383fd90816fe5b$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1570 debug messages>
+
+7.49. Executing XILINX_DFFOPT pass (optimize FF control signal usage).
+Optimizing FFs in fir_axi.
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7022/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7021/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7020/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7019/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7018/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7017/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7016/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7015/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7014/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7013/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7012/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7011/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7010/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7009/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7008/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7007/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7006/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7005/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7004/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7003/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7002/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7001/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7000/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$6999/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$6998/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$6997/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$6996/mac_cycles (4 -> 5)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7027/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7026/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7024/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7023/mac_cycles (5 -> 6)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$7025/mac_cycles (5 -> 6)
+Optimizing FFs in fir_core.
+  Merging D + R LUTs for $auto$ff.cc:337:slice$3235/out_valid (3 -> 4)
+  Merging D + R LUTs for $auto$ff.cc:337:slice$3257/busy (2 -> 3)
+
+7.50. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in fir_axi.
+Optimizing LUTs in fir_core.
+Removed 34 unused cells and 1010 unused wires.
+
+7.51. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fir_axi'. Setting top module to fir_axi.
+
+7.51.1. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+
+7.51.2. Analyzing design hierarchy..
+Top module:  \fir_axi
+Used module:     \fir_core
+Removed 0 unused modules.
+
+7.52. Printing statistics.
+
+=== fir_axi ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      305 wires
+      876 wire bits
+       36 public wires
+      310 public wire bits
+       21 ports
+      154 port bits
+      168 cells
+        3   INV
+       16   LUT2
+       41   LUT3
+       15   LUT4
+       29   LUT5
+       64   LUT6
+      190 submodules
+       16   CARRY4
+      173   FDRE
+        1   fir_core
+
+   Estimated number of LCs:        331
+
+=== fir_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      485 wires
+     1056 wire bits
+       27 public wires
+      340 public wire bits
+        9 ports
+       39 port bits
+      275 cells
+        1   DSP48E1
+       66   INV
+       26   LUT2
+       72   LUT3
+       16   LUT4
+       25   LUT5
+       69   LUT6
+      321 submodules
+       30   CARRY4
+      291   FDRE
+
+   Estimated number of LCs:        182
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      443 fir_axi
+      275 fir_core
+
+        +----------Count including submodules.
+        | 
+      790 wires
+     1932 wire bits
+       63 public wires
+      650 public wire bits
+       30 ports
+      193 port bits
+        - memories
+        - memory bits
+        - processes
+      443 cells
+        1   DSP48E1
+       69   INV
+       42   LUT2
+      113   LUT3
+       31   LUT4
+       54   LUT5
+      133   LUT6
+      190 submodules
+       16   CARRY4
+      173   FDRE
+        1   fir_core
+
+   Estimated number of LCs:        331
+
+7.53. Executing CHECK pass (checking for obvious problems).
+Checking module fir_axi...
+Checking module fir_core...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module fir_axi...
+Checking module fir_core...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== fir_axi ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      305 wires
+      876 wire bits
+       36 public wires
+      310 public wire bits
+       21 ports
+      154 port bits
+      357 cells
+       16   CARRY4
+      173   FDRE
+        3   INV
+       16   LUT2
+       41   LUT3
+       15   LUT4
+       29   LUT5
+       64   LUT6
+        1 submodules
+        1   fir_core
+
+=== fir_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      485 wires
+     1056 wire bits
+       27 public wires
+      340 public wire bits
+        9 ports
+       39 port bits
+      596 cells
+       30   CARRY4
+        1   DSP48E1
+      291   FDRE
+       66   INV
+       26   LUT2
+       72   LUT3
+       16   LUT4
+       25   LUT5
+       69   LUT6
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      953 fir_axi
+      596 fir_core
+
+        +----------Count including submodules.
+        | 
+      790 wires
+     1932 wire bits
+       63 public wires
+      650 public wire bits
+       30 ports
+      193 port bits
+        - memories
+        - memory bits
+        - processes
+      953 cells
+       46   CARRY4
+        1   DSP48E1
+      464   FDRE
+       69   INV
+       42   LUT2
+      113   LUT3
+       31   LUT4
+       54   LUT5
+      133   LUT6
+        1 submodules
+        1   fir_core
+
+10. Executing JSON backend.

@@ -1,0 +1,55 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python python/generate.py
+Generated 6353 vectors in 9 cases; coefficients = [-42, -177, -406, -352, 669, 2961, 5846, 7885, 7885, 5846, 2961, 669, -352, -406, -177, -42]
+
+$ /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/bin/iverilog -B /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -I rtl -s tb_fir_core -o results/tb_fir_core.vvp rtl/fir_core.v rtl/fir_axi.v sim/tb_fir_core.sv
+
+$ /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/bin/vvp results/tb_fir_core.vvp
+PASS: FIR core 6353 vectors, 16-cycle MAC latency, output stalls and mid-MAC reset
+
+$ /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/bin/iverilog -B /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -I rtl -s tb_fir_axi -o results/tb_fir_axi.vvp rtl/fir_core.v rtl/fir_axi.v sim/tb_fir_axi.sv
+
+$ /workspace/scratch/91df1545ece7/tmp/tools/iverilog/usr/bin/vvp results/tb_fir_axi.vvp
+PASS: AXI 6353 vectors; 31827 transactions; AW/W ordering, B/R stalls, errors, reset and counters
+
+$ /usr/bin/gcc -std=c11 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined software/fir_reference.c software/test_reference.c -o results/test_reference
+
+$ /workspace/scratch/91df1545ece7/ece520_fir_zybo_z7_10/results/test_reference data/test_vectors.txt
+PASS: C reference 6353 vectors, exact match
+
+$ /usr/bin/gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only -I tests/bsp_stubs -I software software/main.c software/platform.c
+
+$ /usr/bin/gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only -DSDT -I tests/bsp_stubs -I software software/main.c software/platform.c
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v
+test_all_simulation_logs (test_project.ProjectTests.test_all_simulation_logs) ... ok
+test_capture_rejects_corruption (test_project.ProjectTests.test_capture_rejects_corruption) ... ok
+test_coefficient_contract (test_project.ProjectTests.test_coefficient_contract) ... ok
+test_independent_convolution (test_project.ProjectTests.test_independent_convolution) ... ok
+test_mismatch_is_detected (test_project.ProjectTests.test_mismatch_is_detected) ... ok
+test_model_range (test_project.ProjectTests.test_model_range) ... ok
+test_rounding_boundaries (test_project.ProjectTests.test_rounding_boundaries) ... ok
+test_rtl_capture (test_project.ProjectTests.test_rtl_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.082s
+
+OK
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python python/plot_results.py results/rtl_capture.csv
+{
+  "source": "rtl_simulation",
+  "samples": 1536,
+  "sample_rate_hz": 48000.0,
+  "output_mismatches": 0,
+  "captured_reference_mismatches": 0,
+  "max_absolute_error_lsb": 0,
+  "rms_error_lsb": 0.0,
+  "filter_group_delay_samples": 7.5,
+  "filter_group_delay_us": 156.25,
+  "sample_alignment": "causal, no delay compensation",
+  "timing_axis": "nominal signal time; not measured board throughput",
+  "tone_gain_db": {
+    "1000": -0.06195320276588637,
+    "12000": -51.192668449961054
+  }
+}

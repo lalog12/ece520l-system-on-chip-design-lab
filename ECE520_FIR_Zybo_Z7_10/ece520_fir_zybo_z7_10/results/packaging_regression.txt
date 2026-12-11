@@ -1,0 +1,6 @@
+Original script: reproduced duplicate-memory-map failure.
+PASS: packaging metadata with inferred maps: s_axi
+PASS: packaging metadata with inferred maps: S_AXI
+PASS: packaging metadata with inferred maps: {s_axi legacy_data}
+PASS: packaging metadata with inferred maps: {}
+PASS: 4 Tcl metadata regressions; mock IPX only, not a Vivado build

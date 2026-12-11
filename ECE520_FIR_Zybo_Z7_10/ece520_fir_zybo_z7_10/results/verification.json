@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "vectors_per_rtl_test": 6353,
+  "axi_transactions": 31827,
+  "python_tests": 8,
+  "host_c_sanitizers": true,
+  "board_application_check": "host syntax only, legacy and SDT BSP declarations",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "vivado": "not available; vendor implementation not verified",
+  "vitis": "not available; ARM BSP build not verified",
+  "fpga": "not connected; no board capture"
+}
