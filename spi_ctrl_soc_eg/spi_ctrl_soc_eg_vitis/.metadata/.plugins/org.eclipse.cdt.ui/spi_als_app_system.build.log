@@ -1,0 +1,14 @@
+18:42:13 **** Build of configuration Debug for project spi_als_app_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 52959 C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_platform_eg/export/spi_platform_eg/spi_platform_eg.xpfm standalone_ps7_cortexa9_0 C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app_system/Debug/system.bif
+ECHO is off.
+ECHO is off.
+sdcard_gen --xpfm C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_platform_eg/export/spi_platform_eg/spi_platform_eg.xpfm --sys_config spi_platform_eg --bif C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app_system/Debug/system.bif --bitstream C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app/_ide/bitstream/design_1_wrapper.bit --elf C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app/Debug/spi_als_app.elf,ps7_cortexa9_0
+ECHO is off.
+ECHO is off.
+creating BOOT.BIN using C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app/_ide/bitstream/design_1_wrapper.bit
+Running C:/Xilinx/Vitis/2023.1/bin/bootgen  -image C:/Users/eduar/Documents/GitHub/school/ece520l/spi_ctrl_soc_eg_vitis/spi_als_app_system/Debug/sd_card_temp/boot.bif -w -o i BOOT.BIN
+
+18:42:20 Build Finished (took 7s.929ms)
+
